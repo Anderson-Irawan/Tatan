@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Hub | Tatan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tatan Hub sells finished products from Lab and Studio to anyone, with no project to start.">
+<!-- Draft: remove the noindex line when the site goes live -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-cubed-mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/start.js"></script>
+<script src="js/blocks.js" defer></script>
+<script src="js/scenes.js" defer></script>
+<script src="js/wave.js" defer></script>
+<script src="js/intro.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="page-hub">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Tatan, go to home"><img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54"></a>
+  <a class="btn btn-ink" href="#contact">Get in Touch!</a>
+</header>
+
+<main id="main">
+  <section class="shop">
+    <h1>Buy It and Use It</h1>
+    <p class="lead">Finished products from Lab and Studio. The shop is not open yet, so ask us about anything here.</p>
+    <div class="shop-filter" role="group" aria-label="Show products">
+      <button type="button" data-show="all" aria-pressed="true">All</button>
+      <button type="button" data-show="devices" aria-pressed="false">Devices</button>
+      <button type="button" data-show="agents" aria-pressed="false">AI agents</button>
+      <button type="button" data-show="code" aria-pressed="false">Code and kits</button>
+    </div>
+    <ul class="shop-grid">
+      <li data-kind="devices">
+        <div class="product-pic is-orange-soft"><img src="img/shop-waiter.svg" alt="" width="400" height="360"></div>
+        <h2>Waiter Bot</h2>
+        <p>Takes a guest&rsquo;s order by voice.</p>
+        <p class="state">Prototype running</p>
+        <a class="btn btn-ink" href="#contact" aria-label="Ask about Waiter Bot">Ask about it</a>
+      </li>
+      <li data-kind="devices">
+        <div class="product-pic is-orange-soft"><img src="img/shop-tag.svg" alt="" width="400" height="360"></div>
+        <h2>Digital price tag</h2>
+        <p>Takes its price from your catalogue.</p>
+        <p class="state">In the works</p>
+        <a class="btn btn-ink" href="#contact" aria-label="Ask about Digital price tag">Ask about it</a>
+      </li>
+      <li data-kind="devices">
+        <div class="product-pic is-pink-soft"><img src="img/shop-screen.svg" alt="" width="400" height="360"></div>
+        <h2>Promo screen</h2>
+        <p>Shows your offers at today&rsquo;s prices.</p>
+        <p class="state">In the works</p>
+        <a class="btn btn-ink" href="#contact" aria-label="Ask about Promo screen">Ask about it</a>
+      </li>
+      <li data-kind="agents">
+        <div class="product-pic is-blue-soft"><img src="img/piece-studio.svg" alt="" width="400" height="360"></div>
+        <h2>AI agents</h2>
+        <p>From Studio, for public use with limited access.</p>
+        <p class="state">Not on sale yet</p>
+        <a class="btn btn-ink" href="#contact" aria-label="Ask about AI agents">Ask about it</a>
+      </li>
+      <li data-kind="code">
+        <div class="product-pic is-pink-soft"><img src="img/piece-hub.svg" alt="" width="400" height="360"></div>
+        <h2>Open source code</h2>
+        <p>For people who like to build it themselves.</p>
+        <p class="state">Not on sale yet</p>
+        <a class="btn btn-ink" href="#contact" aria-label="Ask about Open source code">Ask about it</a>
+      </li>
+      <li data-kind="code">
+        <div class="product-pic is-orange-soft"><img src="img/piece-lab.svg" alt="" width="400" height="360"></div>
+        <h2>Build kits</h2>
+        <p>Put it together yourself.</p>
+        <p class="state">Not on sale yet</p>
+        <a class="btn btn-ink" href="#contact" aria-label="Ask about Build kits">Ask about it</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="close" id="contact">
+    <div class="close-talk">
+      <canvas class="wave" aria-hidden="true"></canvas>
+      <h2>Contact</h2>
+      <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
+      <dl class="contact">
+        <div><dt>WhatsApp</dt><dd class="todo">Number to be added</dd></div>
+        <div><dt>Email</dt><dd class="todo">Address to be added</dd></div>
+      </dl>
+    </div>
+    <a class="close-next is-red" href="about.html">
+      <span class="close-word">About</span>
+      <span class="close-line">Everything in its place</span>
+      <img src="img/piece-red.svg" alt="" width="520" height="480">
+    </a>
+  </section>
+</main>
+
+<footer class="foot">
+  <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
+  <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
+  <p class="foot-word">Think Tatanic.</p>
+  <p class="foot-small">Tatan, Surabaya. Every product we make is one block in the Tatanic System.</p>
+</footer>
+
+<nav class="dock" aria-label="Main menu">
+  <ul>
+    <li><a class="dock-home" href="index.html"><img src="img/logo-mono-mark.svg" alt="" width="40" height="34"><span>Home</span></a></li>
+    <li><a class="dock-lab" href="lab.html"><img src="img/piece-lab.svg" alt="" width="40" height="34"><span>Lab</span></a></li>
+    <li><a class="dock-studio" href="studio.html"><img src="img/piece-studio.svg" alt="" width="40" height="34"><span>Studio</span></a></li>
+    <li><a class="dock-hub" href="hub.html" aria-current="page"><img src="img/piece-hub.svg" alt="" width="40" height="34"><span>Hub</span></a></li>
+    <li><a class="dock-about" href="about.html"><img src="img/piece-red.svg" alt="" width="40" height="34"><span>About</span></a></li>
+  </ul>
+</nav>
+
+</body>
+</html>

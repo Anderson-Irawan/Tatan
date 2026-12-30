@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Studio | Tatan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tatan Studio builds AI systems and connects them to the till, stock and catalogue you already use.">
+<!-- Draft: remove the noindex line when the site goes live -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-cubed-mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/start.js"></script>
+<script src="js/blocks.js" defer></script>
+<script src="js/scenes.js" defer></script>
+<script src="js/wave.js" defer></script>
+<script src="js/intro.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="page-studio">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Tatan, go to home"><img src="img/logo-mono-type-white.svg" alt="Tatan" width="132" height="54"></a>
+  <a class="btn btn-ink" href="#contact">Get in Touch!</a>
+</header>
+
+<main id="main">
+  <section class="hero hero-studio is-blue">
+    <canvas class="hero-scene" data-scene="studio" aria-hidden="true"></canvas>
+    <noscript><img class="hero-scene" src="img/blocks-system.svg" alt=""></noscript>
+    <div class="hero-text">
+      <h1>We Connect the Systems</h1>
+      <p class="lead">Studio builds AI systems and connects them to the till, stock and catalogue you already use.</p>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <h2>Price Sync</h2>
+    <div class="price-grid">
+      <div class="price-main">
+        <h3>Catalogue</h3>
+        <p>Ground coffee 200 g</p>
+        <output id="price-now" for="price-less price-more">Rp 18.500</output>
+        <div class="price-keys">
+          <button type="button" id="price-less" aria-label="Lower by Rp 500">&minus;</button>
+          <button type="button" id="price-more" aria-label="Raise by Rp 500">+</button>
+        </div>
+      </div>
+      <div class="price-tile is-orange"><h3>Shelf tag</h3><b data-follow>Rp 18.500</b></div>
+      <div class="price-tile is-ink"><h3>Till</h3><b data-follow>Rp 18.500</b></div>
+      <div class="price-tile is-pink"><h3>Promo screen</h3><b data-follow>Rp 18.500</b></div>
+      <div class="price-tile is-red"><h3>Online shop</h3><b data-follow>Rp 18.500</b></div>
+    </div>
+    <p class="state">Sample price. Press plus or minus to try it.</p>
+  </section>
+
+  <section class="work">
+    <h2>Services</h2>
+    <ul class="work-grid">
+      <li class="work-a"><h3>AI systems</h3><p>An assistant that knows your catalogue, to answer customers and help your team.</p></li>
+      <li class="work-b"><h3>Integrations</h3><p>Till, storeroom and bookkeeping talk to each other, so nobody types the same thing twice.</p></li>
+      <li class="work-c"><h3>Tatan platform</h3><p>One place for your catalogue, stock, prices and promotions.</p></li>
+      <li class="work-d"><canvas class="wave" aria-hidden="true"></canvas><h3>Custom projects</h3><p>A system built for your needs, with the scope and price agreed up front.</p></li>
+    </ul>
+  </section>
+
+  <section class="care">
+    <canvas data-scene="care" id="care-scene" aria-hidden="true"></canvas>
+    <div class="care-text">
+      <h2>tatanCare</h2>
+      <p class="lead">Monthly maintenance, small changes and priority support. Swap one block and the rest keep working.</p>
+      <button class="btn btn-white" id="care-swap" type="button">Swap a block</button>
+    </div>
+  </section>
+
+  <section class="close" id="contact">
+    <div class="close-talk">
+      <canvas class="wave" aria-hidden="true"></canvas>
+      <h2>Contact</h2>
+      <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
+      <dl class="contact">
+        <div><dt>WhatsApp</dt><dd class="todo">Number to be added</dd></div>
+        <div><dt>Email</dt><dd class="todo">Address to be added</dd></div>
+      </dl>
+    </div>
+    <a class="close-next is-pink" href="hub.html">
+      <span class="close-word">Hub</span>
+      <span class="close-line">Buy it and use it</span>
+      <img src="img/piece-hub.svg" alt="" width="520" height="480">
+    </a>
+  </section>
+</main>
+
+<footer class="foot">
+  <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
+  <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
+  <p class="foot-word">Think Tatanic.</p>
+  <p class="foot-small">Tatan, Surabaya. Every product we make is one block in the Tatanic System.</p>
+</footer>
+
+<nav class="dock" aria-label="Main menu">
+  <ul>
+    <li><a class="dock-home" href="index.html"><img src="img/logo-mono-mark.svg" alt="" width="40" height="34"><span>Home</span></a></li>
+    <li><a class="dock-lab" href="lab.html"><img src="img/piece-lab.svg" alt="" width="40" height="34"><span>Lab</span></a></li>
+    <li><a class="dock-studio" href="studio.html" aria-current="page"><img src="img/piece-studio.svg" alt="" width="40" height="34"><span>Studio</span></a></li>
+    <li><a class="dock-hub" href="hub.html"><img src="img/piece-hub.svg" alt="" width="40" height="34"><span>Hub</span></a></li>
+    <li><a class="dock-about" href="about.html"><img src="img/piece-red.svg" alt="" width="40" height="34"><span>About</span></a></li>
+  </ul>
+</nav>
+
+</body>
+</html>

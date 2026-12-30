@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Tatan | Simple Systems for Puzzling Problems</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tatan brings technology to businesses that still run on older systems, and puts it in simple order.">
+<!-- Draft: remove the noindex line when the site goes live -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-cubed-mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/start.js"></script>
+<script src="js/blocks.js" defer></script>
+<script src="js/scenes.js" defer></script>
+<script src="js/wave.js" defer></script>
+<script src="js/intro.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="page-home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Tatan, go to home"><img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54"></a>
+  <a class="btn btn-ink" href="#contact">Get in Touch!</a>
+</header>
+
+<main id="main">
+  <section class="hero hero-home">
+    <canvas class="wave" aria-hidden="true"></canvas>
+    <canvas class="hero-scene" data-scene="home" aria-hidden="true"></canvas>
+    <noscript><img class="hero-scene" src="img/blocks-cover.svg" alt=""></noscript>
+    <div class="hero-text">
+      <h1>Simple Systems for Puzzling Problems</h1>
+      <p class="lead">We bring technology to businesses that still run on older systems, and put it in simple order.</p>
+    </div>
+  </section>
+
+  <section class="process" id="how" aria-label="Showreel">
+    <div class="reel">
+      <!-- Showreel: save the video as media/showreel.mp4 -->
+      <video src="media/showreel.mp4" muted loop playsinline controls preload="metadata" aria-label="Tatan showreel"></video>
+      <p class="todo">Showreel to be added</p>
+    </div>
+  </section>
+
+  <section class="close" id="contact">
+    <div class="close-talk">
+      <canvas class="wave" aria-hidden="true"></canvas>
+      <h2>Contact</h2>
+      <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
+      <dl class="contact">
+        <div><dt>WhatsApp</dt><dd class="todo">Number to be added</dd></div>
+        <div><dt>Email</dt><dd class="todo">Address to be added</dd></div>
+      </dl>
+    </div>
+    <a class="close-next is-orange" href="lab.html">
+      <span class="close-word">Lab</span>
+      <span class="close-line">We make the devices</span>
+      <img src="img/piece-lab.svg" alt="" width="520" height="480">
+    </a>
+  </section>
+</main>
+
+<footer class="foot">
+  <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
+  <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
+  <p class="foot-word">Think Tatanic.</p>
+  <p class="foot-small">Tatan, Surabaya. Every product we make is one block in the Tatanic System.</p>
+</footer>
+
+<nav class="dock" aria-label="Main menu">
+  <ul>
+    <li><a class="dock-home" href="index.html" aria-current="page"><img src="img/logo-mono-mark.svg" alt="" width="40" height="34"><span>Home</span></a></li>
+    <li><a class="dock-lab" href="lab.html"><img src="img/piece-lab.svg" alt="" width="40" height="34"><span>Lab</span></a></li>
+    <li><a class="dock-studio" href="studio.html"><img src="img/piece-studio.svg" alt="" width="40" height="34"><span>Studio</span></a></li>
+    <li><a class="dock-hub" href="hub.html"><img src="img/piece-hub.svg" alt="" width="40" height="34"><span>Hub</span></a></li>
+    <li><a class="dock-about" href="about.html"><img src="img/piece-red.svg" alt="" width="40" height="34"><span>About</span></a></li>
+  </ul>
+</nav>
+
+</body>
+</html>
