@@ -43,14 +43,14 @@
 
   const scenes = {
 
-    /* Home: the four pieces are the four pages. */
+    /* Home: the four pieces are the four pages, stepped in height like the two Ts of the logo. */
     home(canvas) {
       const s = new Scene(canvas, [
-        { id: "about",  colour: "red",    ...D, href: "about.html",  label: { text: "About",  box: [3.55, 4.55, 2] },  pull: { z: 1 },   from: { z: 5, o: 0 } },
-        { id: "hub",    colour: "pink",   ...C, href: "hub.html",    label: { text: "Hub",    box: [0.65, 4.55, 2] },  pull: { z: 1 },  from: { z: 5, o: 0 } },
-        { id: "studio", colour: "blue",   ...B, href: "studio.html", label: { text: "Studio", box: [3.55, 1.5, 2] },   pull: { z: 1 },  from: { z: 5, o: 0 } },
-        { id: "lab",    colour: "orange", ...A, href: "lab.html",    label: { text: "Lab",    box: [0.65, 1.5, 2] },   pull: { z: 1 }, from: { z: 5, o: 0 } },
-      ], { onSeen: once((x) => build(x, document.documentElement.classList.contains("logo-intro") ? 2.45 : 0.45)), onLink: go, lean: 0.14 });
+        { id: "about",  colour: "red",    ...D, level: 0,   href: "about.html",  label: { text: "About",  box: [3.5, 4.77, 2] },  pull: { z: 1 },   from: { z: 5, o: 0 } },
+        { id: "hub",    colour: "pink",   ...C, level: 0.3, href: "hub.html",    label: { text: "Hub",    box: [0.23, 4.5, 2] },  pull: { z: 1 },  from: { z: 5, o: 0 } },
+        { id: "studio", colour: "blue",   ...B, level: 0.3, href: "studio.html", label: { text: "Studio", box: [3.77, 1.5, 2] },   pull: { z: 1 },  from: { z: 5, o: 0 } },
+        { id: "lab",    colour: "orange", ...A, level: 0.6, href: "lab.html",    label: { text: "Lab",    box: [0.5, 1.23, 2] },   pull: { z: 1 }, from: { z: 5, o: 0 } },
+      ], { onSeen: once((x) => build(x, document.documentElement.classList.contains("from-inside") ? 1.25 : document.documentElement.classList.contains("logo-intro") ? 1.35 : 0.45)), onLink: go, lean: 0.14 });
       /* scrolling on lifts the puzzle apart again, the pieces at the back highest */
       const hero = canvas.closest("section");
       window.addEventListener("scroll", () => {
@@ -85,7 +85,7 @@
         { id: "o", colour: "orange", ...A, from: { z: 5, o: 0 } },
         { id: "b", colour: "blue", ...B, from: { z: 5, o: 0 } },
         { id: "p", colour: "pink", ...C, from: { z: 5, o: 0 } },
-        { id: "you", colour: "red", ...D, label: { text: "You", box: [3.55, 4.55, 2], size: 0.95 }, from: { z: 5, o: 0 } },
+        { id: "you", colour: "red", ...D, label: { text: "You", box: [3.5, 4.77, 2], size: 0.74 }, from: { z: 5, o: 0 } },
       ], { onSeen: once((x) => build(x, 0.35, 0.22)), onTap: replay });
     },
 

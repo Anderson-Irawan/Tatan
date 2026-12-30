@@ -22,18 +22,39 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="logo" href="index.html" aria-label="Tatan, go to home"><img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54"></a>
-  <a class="btn btn-ink" href="#contact">Get in Touch!</a>
+  <div class="top-bar">
+    <a class="logo" href="index.html" aria-label="Tatan, go to home"><img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54"></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav class="top-nav" id="menu" aria-label="Main menu">
+      <ul>
+        <li class="menu-home"><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="lab.html">Lab</a></li>
+        <li><a href="studio.html">Studio</a></li>
+        <li><a href="hub.html">Hub</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ink" href="#contact">Get in Touch!</a>
+  </div>
 </header>
+
+<canvas class="wave page-wave" aria-hidden="true"></canvas>
 
 <main id="main">
   <section class="hero hero-home">
-    <canvas class="wave" aria-hidden="true"></canvas>
-    <canvas class="hero-scene" data-scene="home" aria-hidden="true"></canvas>
-    <noscript><img class="hero-scene" src="img/blocks-cover.svg" alt=""></noscript>
-    <div class="hero-text">
+    <div class="hero-stage">
+      <canvas class="hero-scene" data-scene="home" aria-hidden="true"></canvas>
+      <noscript><img class="hero-scene" src="img/blocks-cover.svg" alt=""></noscript>
+    </div>
+    <div class="hero-band">
       <h1>Simple Systems for Puzzling Problems</h1>
-      <p class="lead">We bring technology to businesses that still run on older systems, and put it in simple order.</p>
+      <div class="hero-side">
+        <p>We make devices and connect them to the systems you already use, for businesses that still run on older ones.</p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="#contact">Email Us</a>
+          <a class="btn btn-orange" href="#contact">WhatsApp Us</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -44,41 +65,48 @@
       <p class="todo">Showreel to be added</p>
     </div>
   </section>
-
-  <section class="close" id="contact">
-    <div class="close-talk">
-      <canvas class="wave" aria-hidden="true"></canvas>
-      <h2>Contact</h2>
-      <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
-      <dl class="contact">
-        <div><dt>WhatsApp</dt><dd class="todo">Number to be added</dd></div>
-        <div><dt>Email</dt><dd class="todo">Address to be added</dd></div>
-      </dl>
-    </div>
-    <a class="close-next is-orange" href="lab.html">
-      <span class="close-word">Lab</span>
-      <span class="close-line">We make the devices</span>
-      <img src="img/piece-lab.svg" alt="" width="520" height="480">
-    </a>
-  </section>
 </main>
 
-<footer class="foot">
-  <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
-  <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
-  <p class="foot-word">Think Tatanic.</p>
-  <p class="foot-small">Tatan, Surabaya. Every product we make is one block in the Tatanic System.</p>
+<footer class="foot" id="contact">
+  <div class="foot-cta">
+    <p class="foot-word">Think Tatanic Today.</p>
+    <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
+    <div class="contact">
+      <!-- add href="mailto:..." and href="https://wa.me/..." once the address and number are known -->
+      <a class="btn btn-ink">Email Us</a>
+      <a class="btn btn-orange">WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="foot-art">
+    <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
+    <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
+  </div>
+  <div class="foot-base">
+    <div class="foot-panel">
+      <nav class="foot-links" aria-label="All pages">
+        <div>
+          <h2>What we do</h2>
+          <ul>
+            <li><a href="lab.html">Lab, we make the devices</a></li>
+            <li><a href="studio.html">Studio, we connect the systems</a></li>
+            <li><a href="hub.html">Hub, buy it and use it</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tatan</h2>
+          <ul>
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="foot-sign">
+        <img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54">
+        <p class="foot-small">Tatan, Surabaya. Every product we make is one block in the Tatanic System.</p>
+      </div>
+    </div>
+  </div>
 </footer>
-
-<nav class="dock" aria-label="Main menu">
-  <ul>
-    <li><a class="dock-home" href="index.html" aria-current="page"><img src="img/logo-mono-mark.svg" alt="" width="40" height="34"><span>Home</span></a></li>
-    <li><a class="dock-lab" href="lab.html"><img src="img/piece-lab.svg" alt="" width="40" height="34"><span>Lab</span></a></li>
-    <li><a class="dock-studio" href="studio.html"><img src="img/piece-studio.svg" alt="" width="40" height="34"><span>Studio</span></a></li>
-    <li><a class="dock-hub" href="hub.html"><img src="img/piece-hub.svg" alt="" width="40" height="34"><span>Hub</span></a></li>
-    <li><a class="dock-about" href="about.html"><img src="img/piece-red.svg" alt="" width="40" height="34"><span>About</span></a></li>
-  </ul>
-</nav>
 
 </body>
 </html>

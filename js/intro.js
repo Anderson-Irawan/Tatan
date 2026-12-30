@@ -1,7 +1,7 @@
-/* The first arrival of a visit: on white, two cubes become two Ts that lock into the shape of
+/* Every arrival, at the start of a visit and between pages: on white, two cubes become two Ts that lock into the shape of
    the logo. That shape then opens as a hole on to the page and enlarges, the screen around it
-   turning dark, until the page fills the screen. js/start.js decides when; js/site.js calls it.
-   A click or a key skips it. */
+   turning dark, until the page fills the screen. The build repeats while the page is still loading.
+   js/start.js decides when; js/site.js calls it. A click or a key skips it. */
 
 (() => {
   "use strict";
@@ -10,7 +10,8 @@
 
   const PAPER = 255, INK = 20;              /* the grey level of the white and of the dark */
   const SIZE = .5;                          /* how big the build is on screen */
-  const SPEED = 2;                          /* the build timings below are played at twice speed */
+  const SPEED = 3.5, SPEED_INSIDE = 7;      /* the build timings below are played this much faster: on a first visit, and between pages */
+  const SLOW_OPEN = 3;                      /* between pages, the logo enlarges this many times slower than it is built */
   const BUILT = 3.4, ZOOM = 2.2, OPEN = BUILT + .3; /* in the same units */
 
   /* the logo's own grid: one cube is 53.27 across, 30.36 deep, 60.72 tall */
@@ -52,7 +53,7 @@
     face(poly.map((p) => at(p, level + 1)), [255, 122, 61]);
   }
 
-  window.TatanIntro = () => {
+  window.TatanIntro = (dark = false) => {   /* dark: the screen is already black, from the pieces */
     const root = document.documentElement;
     const cv = document.createElement("canvas");
     cv.className = "cover";
@@ -66,7 +67,7 @@
       const drop = back(span(t, 0, .6)), grow = ease(span(t, .9, 1.6)), stem = back(span(t, 1.8, 2.4));
       const lock = ease(span(t, 2.6, BUILT));
       const zoom = span(t, OPEN, OPEN + ZOOM);
-      const night = ease(span(zoom, 0, .25));                       /* white turns dark as the enlarging starts */
+      const night = dark ? 1 : ease(span(zoom, 0, .25));            /* white turns dark as the enlarging starts */
       const ground = Math.round(mix(PAPER, INK, night));
 
       c.setTransform(d, 0, 0, d, 0, 0);
@@ -104,7 +105,10 @@
       root.classList.remove("arriving");                            /* the canvas now does the covering */
     }
 
-    let t = 0, last = 0, done = false;
+    let t = 0, last = 0, done = false, ready = false;
+    const loaded = new Promise((ok) => (document.readyState === "complete" ? ok() : addEventListener("load", ok, { once: true })));
+    Promise.all([loaded, document.fonts && document.fonts.ready]).then(() => { ready = true; });
+    setTimeout(() => { ready = true; }, 6000);                      /* never loops for ever */
     const finish = () => {
       done = true;
       cv.remove();
@@ -115,8 +119,9 @@
     addEventListener("keydown", finish);
     const tick = (now) => {
       if (done) return;
-      if (last) t += Math.min(now - last, 34) / 1000 * SPEED;       /* counted by frame, so a stall cannot skip it */
+      if (last) t += Math.min(now - last, 34) / 1000 * (dark ? SPEED_INSIDE / (t >= OPEN ? SLOW_OPEN : 1) : SPEED);       /* counted by frame, so a stall cannot skip it */
       last = now;
+      if (!ready && t >= BUILT) t = 0;                              /* still loading: build it again */
       draw(t);
       if (t < OPEN + ZOOM) requestAnimationFrame(tick);
       else finish();

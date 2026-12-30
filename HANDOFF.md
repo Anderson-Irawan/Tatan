@@ -39,7 +39,6 @@ Do not change these without asking him.
 
 ## My picks, not confirmed by him
 
-- The menu fixed at the bottom centre, and its dark bar.
 - What replaced the cream in draft 6: white with a grey halftone (Waiter Bot, Custom projects, Tell Us the Problem), ink (Three Habits, the "Not sure you need technology?" tile, the strip under the products), red (Online shop tile), pale blue (guest speech bubbles), pale orange (price switch, Home panel on About).
 - All the wording apart from his taglines, including the three habits on About.
 - Which colour each page has.
@@ -82,7 +81,7 @@ Not checked:
 
 Look at these first in the browser, at 1440 and 390 px wide:
 1. The home page scroll through How We Think, with the text and blocks in step.
-2. The bottom menu over white, dark and coloured sections. The new dark bar has only been checked in code.
+2. The burger menu below 861 px, on a real phone.
 3. The halftone behind text in Waiter Bot and Tell Us the Problem. In the print engine, Waiter Bot's text column came out too narrow at 390 px. That engine handles this grid badly, but confirm it in the browser.
 4. The product shelf on Lab, where the strip is now ink.
 5. The squares that join one section to the next.

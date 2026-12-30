@@ -11,7 +11,7 @@
 
   const CELL = 3;
   const HIGH = 1.6;
-  const EDGE = 0.2;                /* how far the top and bottom edges are rounded */
+  const EDGE = 0.26;               /* how far the top and bottom edges are rounded */
   const COS = Math.cos(Math.PI / 6);
   const SIN = 0.5;
   /* top (in the light), left (the main colour), right (in the shade), label colour */
@@ -51,13 +51,13 @@
     square.forEach(([ax, ay], i) => {
       const [bx, by] = square[(i + 1) % 4];
       const lone = !edges[i] && !edges[(i + 3) % 4];
-      corners.push([ax, ay, i === tight ? 0.24 : lone ? 0.57 : 0.3]);
+      corners.push([ax, ay, i === tight ? 0.3 : lone ? 0.75 : 0.4]);
       if (!edges[i]) return;
       const ux = (bx - ax) / CELL, uy = (by - ay) / CELL;
       /* along the side, then out from it */
       const at2 = (along, away, r) => [ax + ux * along + uy * away * edges[i], ay + uy * along - ux * away * edges[i], r];
       const mid = CELL / 2;
-      corners.push(at2(mid - 0.33, 0, 0.22), at2(mid - 0.33, 0.54, 0.22), at2(mid + 0.33, 0.54, 0.22), at2(mid + 0.33, 0, 0.22));
+      corners.push(at2(mid - 0.33, 0, 0.27), at2(mid - 0.33, 0.54, 0.27), at2(mid + 0.33, 0.54, 0.27), at2(mid + 0.33, 0, 0.27));
     });
     return round(corners);
   }
@@ -120,6 +120,7 @@
     uniform float turn, yaw, scale;
     varying vec3 face;
     varying vec2 uv;
+    varying float angle;
     vec2 spin(vec2 v, float a) { return vec2(v.x * cos(a) - v.y * sin(a), v.x * sin(a) + v.y * cos(a)); }
     void main() {
       vec2 p = pivot + spin(pos.xy - pivot, turn) + move.xy;
@@ -130,6 +131,7 @@
       gl_Position = vec4(at.x / size.x * 2.0 - 1.0, 1.0 - at.y / size.y * 2.0, -(p.x + p.y + z) / 200.0, 1.0);
       face = vec3(spin(nrm.xy, turn + yaw), nrm.z);
       uv = nrm.xy;
+      angle = turn + yaw;
     }`;
   const PIXEL = `
     precision mediump float;
@@ -138,8 +140,32 @@
     uniform sampler2D print;
     varying vec3 face;
     varying vec2 uv;
+    varying float angle;
+    /* The name is cut into the top. The picture's red says how deep each point is (it slopes down
+       from the letter's edge), its green where the mouth of the cut is. A tile unit is 256 points. */
+    const float DEPTH = 0.05;
+    const vec2 PER_UNIT = vec2(0.5, 1.0);                  /* the picture is 2 units by 1 */
+    float deep(vec2 at) { return smoothstep(0.3, 0.95, texture2D(print, at).r); }
+    void carve() {
+      float mouth = smoothstep(0.35, 0.65, texture2D(print, uv).g);
+      if (mouth < 0.01) discard;
+      /* we look down into the cut at a slant, so what we see lies a little back from the mouth */
+      vec2 at = uv - DEPTH * deep(uv) * PER_UNIT;
+      at = mix(at, uv - DEPTH * deep(at) * PER_UNIT, 0.5);
+      vec2 step = vec2(4.0 / 512.0, 4.0 / 256.0);
+      vec2 slope = vec2(deep(at + vec2(step.x, 0.0)) - deep(at - vec2(step.x, 0.0)),
+                        deep(at + vec2(0.0, step.y)) - deep(at - vec2(0.0, step.y))) * (DEPTH * 256.0 / 8.0);
+      vec3 n = normalize(vec3(slope.x * cos(angle) - slope.y * sin(angle), slope.x * sin(angle) + slope.y * cos(angle), 1.0));
+      /* lit from the back left, like the edges of the piece: a flat floor keeps the top's colour */
+      vec3 sun = normalize(vec3(-0.5, -0.7, 0.6));
+      float light = dot(n, sun) - sun.z;
+      vec3 c = mix(top, right * 0.55, clamp(-light * 0.8, 0.0, 1.0));
+      c = mix(c, vec3(1.0), clamp(light * 0.6, 0.0, 0.3));
+      c = mix(c, right * 0.6, 0.45 * deep(at));                  /* less light reaches the bottom */
+      gl_FragColor = vec4(c, 1.0) * mouth * alpha;
+    }
     void main() {
-      if (words > 0.5) { gl_FragColor = texture2D(print, uv) * alpha; if (gl_FragColor.a < 0.02) discard; return; }
+      if (words > 0.5) { carve(); return; }
       vec3 n = normalize(face);
       float flatness = length(n.xy);
       float side = flatness > 0.001 ? clamp((n.x - n.y) / flatness * 1.2 + 0.5, 0.0, 1.0) : 0.5;
@@ -181,24 +207,42 @@
     const buffer = (target, data) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; };
     const shade = (hex) => rgb(hex).map((v) => v / 255);
 
-    /* the piece's name, printed once onto a small picture that lies on its top */
-    function print(p, ink) {
+    /* where the piece's name is cut, and how deep: a small picture that lies on its top */
+    function print(p) {
       const [, , wide] = p.label.box, px = 160;
       const sheet = document.createElement("canvas");
       sheet.width = 512; sheet.height = 256;
       const g = sheet.getContext("2d");
       g.font = `600 ${px}px "Poppins T", Poppins, sans-serif`;
-      const size = Math.min(p.label.size || 0.7, wide / (g.measureText(p.label.text).width / px));
+      const size = Math.min(p.label.size || 0.6, wide / (g.measureText(p.label.text).width / px));
       const unit = 512 / wide;            /* picture points to one cube */
-      g.font = `600 ${(size * unit).toFixed(1)}px "Poppins T", Poppins, sans-serif`;
-      g.fillStyle = ink;
+      const font = `600 ${(size * unit).toFixed(1)}px "Poppins T", Poppins, sans-serif`;
+      const base = 128 + size * unit * 0.04;
+      g.font = font;
       g.textBaseline = "middle";
-      g.fillText(p.label.text, 0, 128 + size * unit * 0.04);
+      g.textAlign = "center";
+      g.fillStyle = "#000";
+      g.fillRect(0, 0, 512, 256);
+      g.globalCompositeOperation = "lighter";
+      /* green: the letters. red: the same, softened, drawn as a shadow thrown from off the sheet,
+         which every browser can blur */
+      g.fillStyle = "#0f0";
+      g.strokeStyle = "#0f0";
+      g.lineWidth = size * unit * 0.02;                  /* a slightly wider mouth than the type's own */
+      g.lineJoin = "round";
+      g.strokeText(p.label.text, 256, base);
+      g.fillText(p.label.text, 256, base);
+      g.shadowColor = "#f00";
+      g.shadowBlur = size * unit * 0.07;
+      g.shadowOffsetX = 1000;
+      g.fillStyle = "#000";
+      g.fillText(p.label.text, 256 - 1000, base);
       const texture = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       /* a flat sheet just above the top; its "facing" numbers say where in the picture each corner is */
@@ -236,8 +280,8 @@
             p.words = null;
             p.made = made;
           }
-          const [top, left, right, ink] = TONES[p.colour];
-          if (p.label && (!p.words || p.words.fonts !== scene.fonts)) p.words = { ...print(p, ink), fonts: scene.fonts };
+          const [top, left, right] = TONES[p.colour];
+          if (p.label && (!p.words || p.words.fonts !== scene.fonts)) p.words = { ...print(p), fonts: scene.fonts };
           gl.uniform3f(at.move, p.now.x, p.now.y, p.level + p.now.z);
           gl.uniform2f(at.pivot, p.cx, p.cy);
           gl.uniform1f(at.turn, p.now.t);

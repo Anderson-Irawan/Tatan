@@ -7,87 +7,93 @@
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const scenes = window.TatanScenes || {};
 
-  /* ---------- page change: dark blocks build up over the page, then break away on the next one.
-     Same as Dismantle Collective (its js/cubes.js), in Tatan's colours. ---------- */
-  const COVER_MS = 750, BREAK_MS = 1500, FLASH_MS = 160;
+  /* ---------- page change: black puzzle pieces drop from the top until the screen is black. The next
+     page starts on that black, and the logo (js/intro.js) comes up on it. ---------- */
+  const COVER_MS = 350, DROP_MS = 190;
+  const KNOB = 0.15, DEEP = 0.24;          /* half the width of a knob and how far it reaches, in tiles */
   const root = document.documentElement;
   let leaving = false;
 
-  /* full-screen square blocks, each with its own moment on a left to right wave with some scatter */
-  function blocks(total) {
-    const css = getComputedStyle(root), colour = (name) => css.getPropertyValue(name).trim();
-    const flashes = ["--orange", "--blue", "--pink", "--red"].map(colour);
+  /* one flat jigsaw tile. edges: top, right, bottom, left: a knob (1) or a socket (-1) */
+  function tile(c, x, y, s, edges) {
+    const corners = [[x, y], [x + s, y], [x + s, y + s], [x, y + s]], r = s * 0.09;
+    c.beginPath();
+    c.moveTo(x, y);
+    corners.forEach(([ax, ay], i) => {
+      const [bx, by] = corners[(i + 1) % 4], ux = (bx - ax) / s, uy = (by - ay) / s;
+      const at = (along, away) => [ax + (ux * along + uy * away * edges[i]) * s, ay + (uy * along - ux * away * edges[i]) * s];
+      const in1 = at(0.5 - KNOB, 0), out1 = at(0.5 - KNOB, DEEP), out2 = at(0.5 + KNOB, DEEP), in2 = at(0.5 + KNOB, 0);
+      c.arcTo(...in1, ...out1, r);
+      c.arcTo(...out1, ...out2, r * 1.6);
+      c.arcTo(...out2, ...in2, r * 1.6);
+      c.arcTo(...in2, bx, by, r);
+      c.lineTo(bx, by);
+    });
+    c.closePath();
+  }
+
+  function pieces(done) {
+    const ink = getComputedStyle(root).getPropertyValue("--ink").trim();
     const cv = document.createElement("canvas");
     cv.className = "cover";
     cv.setAttribute("aria-hidden", "true");
     document.body.append(cv);
     const c = cv.getContext("2d");
-    const vw = root.clientWidth, vh = root.clientHeight, ratio = Math.min(2, devicePixelRatio || 1);
+    const vw = root.clientWidth, vh = innerHeight, ratio = Math.min(2, devicePixelRatio || 1);
     cv.width = Math.round(vw * ratio);
     cv.height = Math.round(vh * ratio);
-    c.setTransform(cv.width / vw, 0, 0, cv.height / vh, 0, 0);
-    const size = Math.min(80, Math.max(32, Math.round(vw / 20)));
-    const cells = [];
-    for (let i = 0; i * size < vw; i++) {
-      for (let j = 0; j * size < vh; j++) {
-        const wave = ((i + Math.random() * 1.5) / Math.ceil(vw / size)) * 0.7 + Math.random() * 0.3;
-        cells.push({ x: i * size, y: j * size, at: wave * total, flash: Math.random() < 0.14 ? flashes[Math.floor(Math.random() * flashes.length)] : null });
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const size = Math.min(220, Math.max(96, vw / 7));
+    /* one more tile than needed on every side, so no socket is left open at the edge */
+    const cols = Math.ceil(vw / size) + 1, rows = Math.ceil(vh / size) + 1;
+    const all = [];
+    for (let j = rows; j >= -1; j--) {
+      for (let i = -1; i <= cols; i++) {
+        const way = (i + j) & 1 ? 1 : -1;
+        all.push({
+          x: i * size - size / 2, y: j * size - size / 2,
+          edges: [way, -way, way, -way],
+          /* the bottom row lands first, with a little scatter */
+          at: ((rows - j) / (rows + 1) * 0.75 + ((i * 7 + j * 3 + 40) % 5) / 20) * (COVER_MS - DROP_MS)
+        });
       }
     }
-    return { cv, c, vw, vh, size, cells, ink: colour("--ink") };
+    const draw = (t) => {
+      c.clearRect(0, 0, vw, vh);
+      c.fillStyle = c.strokeStyle = ink;
+      c.lineWidth = 1;                         /* closes the hairline gap between two neighbours */
+      for (const p of all) {
+        const k = Math.max(0, Math.min(1, (t - p.at) / DROP_MS));
+        if (k === 0) continue;
+        tile(c, p.x, p.y - Math.pow(1 - k, 3) * (p.y + size * 2), size, p.edges);
+        c.fill();
+        c.stroke();
+      }
+    };
+    /* counted frame by frame, so a stall cannot skip it */
+    let t = 0, last = 0;
+    const tick = (now) => {
+      if (last) t += Math.min(now - last, 34);
+      last = now;
+      draw(t);
+      if (t < COVER_MS) requestAnimationFrame(tick);
+      else done();
+    };
+    requestAnimationFrame(tick);
   }
 
   function go(href) {
     if (leaving) return;
     if (still.matches) { location.href = href; return; }
     leaving = true;
-    const { c, vw, vh, size, cells, ink } = blocks(COVER_MS);
-    const t0 = performance.now();
-    const tick = (now) => {
-      const t = now - t0;
-      c.clearRect(0, 0, vw, vh);
-      let done = true;
-      for (const cell of cells) {
-        if (t < cell.at) { done = false; continue; }
-        c.fillStyle = cell.flash && t < cell.at + FLASH_MS ? cell.flash : ink;
-        c.fillRect(cell.x, cell.y, size + 1, size + 1);
-      }
-      if (!done) return requestAnimationFrame(tick);
+    pieces(() => {
       try { sessionStorage.setItem("arriving", "1"); } catch (e) { /* the next page just opens */ }
       location.href = href;
-    };
-    requestAnimationFrame(tick);
+    });
   }
   window.TatanGo = go;
 
-  /* arriving: js/start.js holds the page dark until this takes over */
-  function arrive() {
-    const { cv, c, vw, vh, size, cells, ink } = blocks(BREAK_MS);
-    /* counted frame by frame, not by the clock: a new page can stall while it first draws,
-       and the whole break-away would then be over before anyone saw it */
-    let t = -200, last = 0;                  /* a short beat of full dark first */
-    const tick = (now) => {
-      if (last) t += Math.min(now - last, 34);
-      last = now;
-      c.clearRect(0, 0, vw, vh);
-      let left = false;
-      for (const cell of cells) {
-        if (t >= cell.at + (cell.flash ? FLASH_MS : 0)) continue;
-        left = true;
-        c.fillStyle = cell.flash && t >= cell.at ? cell.flash : ink;
-        c.fillRect(cell.x, cell.y, size + 1, size + 1);
-      }
-      root.classList.remove("arriving");       /* the canvas now does the covering */
-      if (left) requestAnimationFrame(tick);
-      else cv.remove();
-    };
-    requestAnimationFrame(tick);
-  }
-  if (root.classList.contains("logo-intro") && window.TatanIntro) window.TatanIntro();
-  else if (root.classList.contains("arriving")) {
-    /* wait for the fonts, so the page is not seen half set */
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(arrive);
-  }
+  if (root.classList.contains("arriving") && window.TatanIntro) window.TatanIntro(root.classList.contains("from-inside"));
 
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
@@ -101,6 +107,18 @@
   /* only when Back restores a page frozen mid-change: pageshow also fires on every normal load,
      where removing the blocks would cut the break-away short */
   addEventListener("pageshow", (e) => { if (!e.persisted) return; leaving = false; $$(".cover").forEach((c) => c.remove()); });
+
+  /* ---------- the burger menu on narrow screens ---------- */
+  const burger = $(".burger"), menu = $("#menu");
+  if (burger && menu) {
+    const open = (yes) => { burger.setAttribute("aria-expanded", String(yes)); menu.classList.toggle("is-open", yes); };
+    const isOpen = () => burger.getAttribute("aria-expanded") === "true";
+    burger.addEventListener("click", () => open(!isOpen()));
+    /* a tap on a link or anywhere outside the bar puts the menu away */
+    document.addEventListener("click", (e) => { if (e.target.closest("#menu a") || !e.target.closest(".top-bar")) open(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { open(false); burger.focus(); } });
+    matchMedia("(min-width: 861px)").addEventListener?.("change", () => open(false));
+  }
 
   /* run once when an element comes into view */
   function whenSeen(el, fn, amount = 0.45) {
