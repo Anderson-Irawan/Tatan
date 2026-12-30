@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Digital Price Tags | Tatan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Electronic shelf tags that take their prices from the same catalogue as your promo screens. In the works at Tatan.">
+<!-- Draft: remove the noindex line when the site goes live -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-cubed-mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/start.js"></script>
+<script src="js/blocks.js" defer></script>
+<script src="js/scenes.js" defer></script>
+<script src="js/wave.js" defer></script>
+<script src="js/intro.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-bar">
+    <a class="logo" href="index.html" aria-label="Tatan, go to home"><img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54"></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav class="top-nav" id="menu" aria-label="Main menu">
+      <ul>
+        <li class="has-sub">
+          <a href="waiter-bot.html" aria-current="true">Products</a>
+          <div class="sub" id="sub-products">
+            <ul>
+              <li><a href="waiter-bot.html"><img src="icons/products-hub-waiter-bot.png" srcset="icons/products-hub-waiter-bot@2x.png 2x, icons/products-hub-waiter-bot@3x.png 3x" alt="" width="34" height="34">Waiter Bot</a></li>
+              <li><a href="price-tag.html" aria-current="page"><img src="icons/products-hub-digital-price-tag.png" srcset="icons/products-hub-digital-price-tag@2x.png 2x, icons/products-hub-digital-price-tag@3x.png 3x" alt="" width="34" height="34">Digital Price Tag</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="wirely.html">Solutions</a>
+          <div class="sub" id="sub-solutions">
+            <ul>
+              <li><a href="wirely.html"><img src="icons/solutions-wirely.png" srcset="icons/solutions-wirely@2x.png 2x, icons/solutions-wirely@3x.png 3x" alt="" width="34" height="34">Wirely</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="hub.html">Hub</a></li>
+        <li class="has-sub">
+          <a href="about.html">Company</a>
+          <!-- add href to Instagram, TikTok, Email and WhatsApp once the accounts, address and number are known -->
+          <div class="sub sub-wide" id="sub-company">
+            <div class="cols">
+            <div>
+            <p>Company</p>
+            <ul>
+              <li><a href="about.html"><img src="icons/about-person@3x.png" alt="" width="34" height="34">About</a></li>
+            </ul>
+            </div>
+            <div>
+            <p>Contacts</p>
+            <ul>
+              <li><a><img src="icons/large/buttons-email-us-144.png" alt="" width="34" height="34">Email</a></li>
+              <li><a><img src="icons/large/buttons-whatsapp-us-144.png" alt="" width="34" height="34">WhatsApp</a></li>
+            </ul>
+            </div>
+            <div>
+            <p>Socials</p>
+            <ul>
+              <li><a><img src="icons/social-instagram-link-camera@3x.png" alt="" width="34" height="34">Instagram</a></li>
+              <li><a><img src="icons/social-tiktok-link-phone-video@3x.png" alt="" width="34" height="34">TikTok</a></li>
+            </ul>
+            </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <a class="btn btn-ink" href="#contact">Get in Touch!</a>
+  </div>
+</header>
+
+<main id="main" class="prod prod-pink">
+  <section class="prod-hero">
+    <h1>Digital Price Tags</h1>
+    <p class="lead">Electronic shelf tags that take their prices from your catalogue, so the shelf says what the till says.</p>
+    <p class="state">The tags and screens are still in the works.</p>
+    <a class="btn btn-ink" href="#contact">Ask about it</a>
+  </section>
+
+  <div class="prod-stage">
+    <div class="shelf" id="shelf">
+        <div class="switch" role="group" aria-label="Choose a price">
+          <button type="button" data-price="normal" aria-pressed="true">Normal price</button>
+          <button type="button" data-price="promo" aria-pressed="false">Promo price</button>
+        </div>
+    <ul class="shelf-row">
+      <li class="good good-a"><img class="pack" src="img/pack-coffee.svg" alt="" width="117" height="214"><div class="tag"><span>Ground coffee 200 g</span><b data-normal="Rp 18.500" data-promo="Rp 16.000">Rp 18.500</b></div></li>
+      <li class="good good-b"><img class="pack" src="img/pack-tea.svg" alt="" width="169" height="164"><div class="tag"><span>Tea, 25 bags</span><b data-normal="Rp 9.000" data-promo="Rp 7.500">Rp 9.000</b></div></li>
+      <li class="good good-c"><img class="pack" src="img/pack-sugar.svg" alt="" width="134" height="179"><div class="tag"><span>Sugar 1 kg</span><b data-normal="Rp 17.500" data-promo="Rp 15.500">Rp 17.500</b></div></li>
+      <li class="good good-d"><img class="pack" src="img/pack-oil.svg" alt="" width="117" height="228"><div class="tag"><span>Cooking oil 1 L</span><b data-normal="Rp 20.000" data-promo="Rp 18.000">Rp 20.000</b></div></li>
+    </ul>
+      <p class="state">Sample products and prices.</p>
+    </div>
+
+  </div>
+
+  <section class="flow">
+    <h2>From your catalogue to the till</h2>
+    <p class="lead">Our service is simplified and interactive. Change a price once and follow it through the shop.</p>
+    <div class="story">
+      <div class="story-stage">
+        <div class="fan">
+          <div class="station st-source">
+            <p class="station-name"><img src="icons/large/products-hub-digital-price-tag.png" alt="" width="64" height="64">Your catalogue</p>
+            <p class="item">Ground coffee 200 g</p>
+            <p class="pt-price"><span class="was until-1">Rp 18.500</span><span class="now from-1">Rp 16.000</span></p>
+          </div>
+          <svg class="branches" viewBox="0 0 400 48" aria-hidden="true"><g class="branch b2"><path class="line-base" d="M200 0V14C200 34 66 26 66 48"/><path class="pulse" d="M200 0V14C200 34 66 26 66 48" pathLength="100"/></g><g class="branch b3"><path class="line-base" d="M200 0V14C200 34 200 26 200 48"/><path class="pulse" d="M200 0V14C200 34 200 26 200 48" pathLength="100"/></g><g class="branch b4"><path class="line-base" d="M200 0V14C200 34 334 26 334 48"/><path class="pulse" d="M200 0V14C200 34 334 26 334 48" pathLength="100"/></g></svg>
+          <div class="targets">
+            <div class="station t2">
+              <p class="station-name">Shelf tag</p>
+              <img src="img/pack-coffee.svg" alt="" width="117" height="214">
+              <p class="pt-price"><span class="was until-2">Rp 18.500</span><span class="now from-2">Rp 16.000</span></p>
+            </div>
+            <div class="station t3">
+              <p class="station-name">Promo screen</p>
+              <img src="icons/large/hub-price-tag-page-promo-screen.png" alt="" width="110" height="110">
+              <p class="pt-price"><span class="was until-3">Rp 18.500</span><span class="now from-3">Rp 16.000</span></p>
+            </div>
+            <div class="station t4">
+              <p class="station-name">Till</p>
+              <p class="till">1 &times; coffee</p>
+              <p class="pt-price"><span class="was until-4">Rp 18.500</span><span class="now from-4">Rp 16.000</span></p>
+            </div>
+          </div>
+        </div>
+        <p class="sample">Sample product and prices</p>
+      </div>
+      <ol class="story-steps">
+        <li class="step">
+          <h3><span class="flow-num">1</span>You change the price once</h3>
+          <p>Set the new price in your catalogue. That is the only place you type it.</p>
+        </li>
+        <li class="step">
+          <h3><span class="flow-num">2</span>The shelf tag updates</h3>
+          <p>The tag on the shelf takes the new price from your catalogue. No paper label to print.</p>
+        </li>
+        <li class="step">
+          <h3><span class="flow-num">3</span>The promo screen matches</h3>
+          <p>Screens show the same offer at the same price.</p>
+        </li>
+        <li class="step">
+          <h3><span class="flow-num">4</span>The till charges the same</h3>
+          <p>At checkout the customer pays the price they saw on the shelf.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-cta">
+    <p class="foot-word">Think Tatanic Today.</p>
+    <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
+    <div class="contact">
+      <!-- add href="mailto:..." and href="https://wa.me/..." once the address and number are known -->
+      <a class="btn btn-ink"><img class="btn-icon" src="icons/large/buttons-email-us-144.png" alt="" width="24" height="24">Email Us</a>
+      <a class="btn btn-orange"><img class="btn-icon" src="icons/large/buttons-whatsapp-us-144.png" alt="" width="24" height="24">WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="foot-art">
+    <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
+    <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
+  </div>
+  <div class="foot-base">
+    <div class="foot-panel">
+      <nav class="foot-links" aria-label="All pages">
+        <div>
+          <h2>What we do</h2>
+          <ul>
+            <li><a href="waiter-bot.html">Products, we make the devices</a></li>
+            <li><a href="wirely.html">Solutions, we connect the systems</a></li>
+            <li><a href="hub.html">Hub, buy it and use it</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tatan</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Company</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="foot-sign">
+        <img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54">
+        <p class="foot-small">Tatan, Surabaya. Every product we make is one block in the Tatanic System.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

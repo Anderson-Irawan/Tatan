@@ -108,6 +108,18 @@
      where removing the blocks would cut the break-away short */
   addEventListener("pageshow", (e) => { if (!e.persisted) return; leaving = false; $$(".cover").forEach((c) => c.remove()); });
 
+  /* ---------- Products and Solutions in the menu open a list ---------- */
+  $$(".has-sub").forEach((has) => {
+    const top = $(":scope > a", has);
+    const show = (yes) => { has.classList.toggle("is-open", yes); top.setAttribute("aria-expanded", String(yes)); };
+    top.setAttribute("aria-expanded", "false");
+    top.setAttribute("aria-controls", $(".sub", has).id);
+    /* kept from the handlers on the document, which would follow the link or shut the burger */
+    top.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); show(!has.classList.contains("is-open")); });
+    document.addEventListener("click", (e) => { if (!has.contains(e.target) || e.target.closest(".sub a")) show(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && has.classList.contains("is-open")) { show(false); top.focus(); } });
+  });
+
   /* ---------- the burger menu on narrow screens ---------- */
   const burger = $(".burger"), menu = $("#menu");
   if (burger && menu) {
@@ -119,6 +131,17 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { open(false); burger.focus(); } });
     matchMedia("(min-width: 861px)").addEventListener?.("change", () => open(false));
   }
+
+  /* ---------- on hover a button's words roll up and come round again ---------- */
+  $$(".btn, .top-nav > ul > li > a, .shop-filter button").forEach((el) => {
+    const roll = document.createElement("span"), words = document.createElement("span");
+    roll.className = "roll";
+    words.className = "roll-in";
+    words.append(...[...el.childNodes].filter((n) => n.nodeName !== "IMG"));    /* a picture has no shadow copy, so it stays put */
+    roll.append(words);
+    el.append(roll);
+    el.classList.add("has-roll");
+  });
 
   /* run once when an element comes into view */
   function whenSeen(el, fn, amount = 0.45) {
@@ -150,6 +173,70 @@
         el.animate([{ transform: "translateY(45%) scaleY(.1)", opacity: 0 }, { transform: "translateY(-6%) scaleY(1.06)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "ease-out" });
       };
     }, wait);
+  }
+
+  /* ---------- waiter bot: the sample conversation ---------- */
+  // how it works: the step nearest the reading line sets what the scene shows
+  $$(".story").forEach((story) => {
+    const steps = $$(".step", story);
+    const mark = () => {
+      const line = innerHeight * (matchMedia("(max-width: 860px)").matches ? 0.85 : 0.55);
+      let now = 0;
+      steps.forEach((s, k) => { if (s.getBoundingClientRect().top < line) now = k; });
+      steps.forEach((s, k) => {
+        s.classList.toggle("is-on", k === now);
+        story.classList.toggle(`on-${k + 1}`, k === now);
+        story.classList.toggle(`at-${k + 1}`, k <= now);
+      });
+    };
+    story.classList.add("is-live");
+    addEventListener("scroll", mark, { passive: true });
+    addEventListener("resize", mark);
+    mark();
+  });
+
+  const talk = $("#talk");
+  if (talk) {
+    const lines = $$(".say", talk), bot = $("#bot");
+    let timers = [];
+    const face = (name) => bot.setAttribute("class", name);
+    const play = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      face("");
+      if (still.matches) { talk.classList.add("is-done"); return; }
+      talk.classList.remove("is-done");
+      lines.forEach((l) => l.classList.remove("is-in"));
+      let t = 500;
+      lines.forEach((l) => {
+        const isBot = l.classList.contains("say-bot"), order = l.classList.contains("say-order");
+        const long = order ? 700 : 700 + l.textContent.length * 26;
+        timers.push(setTimeout(() => { l.classList.add("is-in"); face(isBot ? "is-talking" : order ? "" : "is-listening"); }, t));
+        t += long;
+      });
+      timers.push(setTimeout(() => { face(""); talk.classList.add("is-done"); }, t));
+    };
+    whenSeen(talk, play, 0.3);
+    $("#talk-again").addEventListener("click", play);
+  }
+
+  /* ---------- price tags: the shelf changes its own prices ---------- */
+  const shelf = $("#shelf");
+  if (shelf) {
+    const keys = $$("[data-price]", shelf), goods = $$(".good", shelf);
+    keys.forEach((key) => key.addEventListener("click", () => {
+      if (key.getAttribute("aria-pressed") === "true") return;
+      keys.forEach((k) => k.setAttribute("aria-pressed", String(k === key)));
+      goods.forEach((good, i) => {
+        const price = $("b", good), wait = i * 110;
+        turn(price, price.dataset[key.dataset.price], wait);
+        setTimeout(() => {
+          $(".tag", good).classList.toggle("is-promo", key.dataset.price === "promo");
+          good.classList.add("is-changing");
+          setTimeout(() => good.classList.remove("is-changing"), 200);
+        }, still.matches ? 0 : wait + 120);
+      });
+    }));
   }
 
   /* ---------- studio: one price, everywhere ---------- */

@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>About | Tatan</title>
+<title>Company | Tatan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Tatan comes from the Indonesian word tatanan: an order in which everything has its place. Founded by Anderson and Andrew in Surabaya.">
 <!-- Draft: remove the noindex line when the site goes live -->
@@ -27,11 +27,52 @@
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     <nav class="top-nav" id="menu" aria-label="Main menu">
       <ul>
-        <li class="menu-home"><a href="index.html">Home</a></li>
-        <li><a href="lab.html">Lab</a></li>
-        <li><a href="studio.html">Studio</a></li>
+        <li class="has-sub">
+          <a href="waiter-bot.html">Products</a>
+          <div class="sub" id="sub-products">
+            <ul>
+              <li><a href="waiter-bot.html"><img src="icons/products-hub-waiter-bot.png" srcset="icons/products-hub-waiter-bot@2x.png 2x, icons/products-hub-waiter-bot@3x.png 3x" alt="" width="34" height="34">Waiter Bot</a></li>
+              <li><a href="price-tag.html"><img src="icons/products-hub-digital-price-tag.png" srcset="icons/products-hub-digital-price-tag@2x.png 2x, icons/products-hub-digital-price-tag@3x.png 3x" alt="" width="34" height="34">Digital Price Tag</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="wirely.html">Solutions</a>
+          <div class="sub" id="sub-solutions">
+            <ul>
+              <li><a href="wirely.html"><img src="icons/solutions-wirely.png" srcset="icons/solutions-wirely@2x.png 2x, icons/solutions-wirely@3x.png 3x" alt="" width="34" height="34">Wirely</a></li>
+            </ul>
+          </div>
+        </li>
         <li><a href="hub.html">Hub</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
+        <li class="has-sub">
+          <a href="about.html" aria-current="page">Company</a>
+          <!-- add href to Instagram, TikTok, Email and WhatsApp once the accounts, address and number are known -->
+          <div class="sub sub-wide" id="sub-company">
+            <div class="cols">
+            <div>
+            <p>Company</p>
+            <ul>
+              <li><a href="about.html" aria-current="page"><img src="icons/about-person@3x.png" alt="" width="34" height="34">About</a></li>
+            </ul>
+            </div>
+            <div>
+            <p>Contacts</p>
+            <ul>
+              <li><a><img src="icons/large/buttons-email-us-144.png" alt="" width="34" height="34">Email</a></li>
+              <li><a><img src="icons/large/buttons-whatsapp-us-144.png" alt="" width="34" height="34">WhatsApp</a></li>
+            </ul>
+            </div>
+            <div>
+            <p>Socials</p>
+            <ul>
+              <li><a><img src="icons/social-instagram-link-camera@3x.png" alt="" width="34" height="34">Instagram</a></li>
+              <li><a><img src="icons/social-tiktok-link-phone-video@3x.png" alt="" width="34" height="34">TikTok</a></li>
+            </ul>
+            </div>
+            </div>
+          </div>
+        </li>
       </ul>
     </nav>
     <a class="btn btn-ink" href="#contact">Get in Touch!</a>
@@ -57,9 +98,9 @@
     <canvas class="wave" aria-hidden="true"></canvas>
     <h2>Our Approach</h2>
     <ol>
-      <li><h3>Build on what you have</h3><p>Your books, your till and your team&rsquo;s habits are where we start.</p></li>
-      <li><h3>One part at a time</h3><p>One block goes in and gets used, then comes the next.</p></li>
-      <li><h3>With you until it runs</h3><p>We help from the start until the system is running.</p></li>
+      <li><div class="habit-pic h-have" aria-hidden="true"><div class="system"><span>Books</span><span>Till</span><span>Habits</span><b></b></div></div><h3>Build on what you have</h3><p>Your books, your till and your team&rsquo;s habits are where we start.</p></li>
+      <li><div class="habit-pic h-one" aria-hidden="true"><div class="system"><span>Books</span><span>Till</span><span>Habits</span><b></b></div></div><h3>One part at a time</h3><p>One block goes in and gets used, then comes the next.</p></li>
+      <li><div class="habit-pic h-run" aria-hidden="true"><div class="system"><span>Books</span><span>Till</span><span>Habits</span><b></b></div><p>Running</p></div><h3>With you until it runs</h3><p>We help from the start until the system is running.</p></li>
     </ol>
   </section>
 
@@ -78,8 +119,8 @@
     <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
     <div class="contact">
       <!-- add href="mailto:..." and href="https://wa.me/..." once the address and number are known -->
-      <a class="btn btn-ink">Email Us</a>
-      <a class="btn btn-orange">WhatsApp Us</a>
+      <a class="btn btn-ink"><img class="btn-icon" src="icons/large/buttons-email-us-144.png" alt="" width="24" height="24">Email Us</a>
+      <a class="btn btn-orange"><img class="btn-icon" src="icons/large/buttons-whatsapp-us-144.png" alt="" width="24" height="24">WhatsApp Us</a>
     </div>
   </div>
   <div class="foot-art">
@@ -92,8 +133,8 @@
         <div>
           <h2>What we do</h2>
           <ul>
-            <li><a href="lab.html">Lab, we make the devices</a></li>
-            <li><a href="studio.html">Studio, we connect the systems</a></li>
+            <li><a href="waiter-bot.html">Products, we make the devices</a></li>
+            <li><a href="wirely.html">Solutions, we connect the systems</a></li>
             <li><a href="hub.html">Hub, buy it and use it</a></li>
           </ul>
         </div>
@@ -101,7 +142,7 @@
           <h2>Tatan</h2>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html" aria-current="page">About</a></li>
+            <li><a href="about.html" aria-current="page">Company</a></li>
           </ul>
         </div>
       </nav>

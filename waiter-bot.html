@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Waiter Bot | Tatan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Waiter Bot greets guests, takes their order by voice and suggests something extra. A Tatan prototype.">
+<!-- Draft: remove the noindex line when the site goes live -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-cubed-mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/start.js"></script>
+<script src="js/blocks.js" defer></script>
+<script src="js/scenes.js" defer></script>
+<script src="js/wave.js" defer></script>
+<script src="js/intro.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-bar">
+    <a class="logo" href="index.html" aria-label="Tatan, go to home"><img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54"></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav class="top-nav" id="menu" aria-label="Main menu">
+      <ul>
+        <li class="has-sub">
+          <a href="waiter-bot.html" aria-current="page">Products</a>
+          <div class="sub" id="sub-products">
+            <ul>
+              <li><a href="waiter-bot.html" aria-current="page"><img src="icons/products-hub-waiter-bot.png" srcset="icons/products-hub-waiter-bot@2x.png 2x, icons/products-hub-waiter-bot@3x.png 3x" alt="" width="34" height="34">Waiter Bot</a></li>
+              <li><a href="price-tag.html"><img src="icons/products-hub-digital-price-tag.png" srcset="icons/products-hub-digital-price-tag@2x.png 2x, icons/products-hub-digital-price-tag@3x.png 3x" alt="" width="34" height="34">Digital Price Tag</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="wirely.html">Solutions</a>
+          <div class="sub" id="sub-solutions">
+            <ul>
+              <li><a href="wirely.html"><img src="icons/solutions-wirely.png" srcset="icons/solutions-wirely@2x.png 2x, icons/solutions-wirely@3x.png 3x" alt="" width="34" height="34">Wirely</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="hub.html">Hub</a></li>
+        <li class="has-sub">
+          <a href="about.html">Company</a>
+          <!-- add href to Instagram, TikTok, Email and WhatsApp once the accounts, address and number are known -->
+          <div class="sub sub-wide" id="sub-company">
+            <div class="cols">
+            <div>
+            <p>Company</p>
+            <ul>
+              <li><a href="about.html"><img src="icons/about-person@3x.png" alt="" width="34" height="34">About</a></li>
+            </ul>
+            </div>
+            <div>
+            <p>Contacts</p>
+            <ul>
+              <li><a><img src="icons/large/buttons-email-us-144.png" alt="" width="34" height="34">Email</a></li>
+              <li><a><img src="icons/large/buttons-whatsapp-us-144.png" alt="" width="34" height="34">WhatsApp</a></li>
+            </ul>
+            </div>
+            <div>
+            <p>Socials</p>
+            <ul>
+              <li><a><img src="icons/social-instagram-link-camera@3x.png" alt="" width="34" height="34">Instagram</a></li>
+              <li><a><img src="icons/social-tiktok-link-phone-video@3x.png" alt="" width="34" height="34">TikTok</a></li>
+            </ul>
+            </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <a class="btn btn-ink" href="#contact">Get in Touch!</a>
+  </div>
+</header>
+
+<main id="main" class="prod prod-orange">
+  <section class="prod-hero">
+    <h1>Waiter Bot</h1>
+    <p class="lead">Waiter Bot greets guests, takes their order by voice, then suggests something extra. Nobody has to touch a screen.</p>
+    <p class="state">The prototype is running. Waiter Bot is a working name.</p>
+    <a class="btn btn-ink" href="#contact">Ask about it</a>
+  </section>
+
+  <div class="prod-stage">
+    <div class="bot-figure">
+      <svg id="bot" viewBox="0 0 220 236" role="img" aria-label="Drawing of Waiter Bot: an orange block with a smiling screen">
+        <g class="bot-body">
+          <polygon points="110,12 206,67.4 110,122.8 14,67.4" fill="#FF7A3D"/>
+          <polygon points="14,67.4 110,122.8 110,226 14,170.6" fill="#F2602A"/>
+          <polygon points="206,67.4 110,122.8 110,226 206,170.6" fill="#D94E1C"/>
+          <g transform="matrix(.96 .554 0 1.032 14 67.4)">
+            <rect x="12" y="14" width="76" height="66" rx="7" fill="#141414"/>
+            <g class="bot-eyes" fill="#FFFFFF"><rect x="28" y="30" width="11" height="18" rx="5.5"/><rect x="61" y="30" width="11" height="18" rx="5.5"/></g>
+            <path class="bot-mouth" d="M36 58h28a14 12 0 0 1-28 0z" fill="#FF7A3D"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="talk" id="talk">
+      <ul>
+          <li class="say say-bot"><b>Waiter Bot</b>Good afternoon. Are you ready to order?</li>
+          <li class="say say-guest"><b>Guest</b>One nasi goreng, spicy please.</li>
+          <li class="say say-bot"><b>Waiter Bot</b>One spicy nasi goreng. Anything to drink with that?</li>
+          <li class="say say-guest"><b>Guest</b>Iced tea.</li>
+          <li class="say say-order"><b>Order for table 4</b>1 spicy nasi goreng<br>1 iced tea<span>Sent to the kitchen</span></li>
+      </ul>
+      <div class="talk-foot"><span>Sample conversation</span><button class="btn btn-ink" id="talk-again" type="button">Play again</button></div>
+    </div>
+
+  </div>
+
+  <section class="flow">
+    <h2>From the table to the kitchen</h2>
+    <p class="lead">Our service is simplified and interactive. The guest just talks, and the order goes to the kitchen.</p>
+    <div class="story">
+      <div class="story-stage">
+        <div class="line">
+          <div class="station st-table">
+            <p class="station-name">Table 4</p>
+            <p class="bubble from-1">One nasi goreng, spicy please.</p>
+            <p class="bubble from-2">Iced tea.</p>
+          </div>
+          <span class="link l-a" aria-hidden="true"><i></i></span>
+          <div class="station st-bot">
+            <p class="station-name"><img src="icons/large/products-hub-waiter-bot.png" alt="" width="64" height="64">Waiter Bot</p>
+            <p class="bubble ask only-2">Anything to drink with that?</p>
+            <div class="note from-1">
+              <p><span class="only-before-3">Writing</span><span class="from-3">Order for table 4</span></p>
+              <ul><li>1 spicy nasi goreng</li><li class="from-2">1 iced tea</li></ul>
+            </div>
+          </div>
+          <span class="link l-b" aria-hidden="true"><i></i></span>
+          <div class="station st-kitchen">
+            <p class="station-name">Kitchen</p>
+            <p class="empty only-before-4">No order yet</p>
+            <div class="note from-4">
+              <p>Table 4</p>
+              <ul><li>1 spicy nasi goreng</li><li>1 iced tea</li></ul>
+              <p class="tagline">To cook</p>
+            </div>
+          </div>
+        </div>
+        <p class="sample">Sample order</p>
+      </div>
+      <ol class="story-steps">
+        <li class="step">
+          <h3><span class="flow-num">1</span>The guest says what they want</h3>
+          <p>They speak to Waiter Bot at the table, the way they would to a person. No screen to tap through.</p>
+        </li>
+        <li class="step">
+          <h3><span class="flow-num">2</span>Waiter Bot offers something extra</h3>
+          <p>It repeats the dish, then asks about one more thing, such as a drink.</p>
+        </li>
+        <li class="step">
+          <h3><span class="flow-num">3</span>The order is written down</h3>
+          <p>The conversation becomes a short, clear list for that table.</p>
+        </li>
+        <li class="step">
+          <h3><span class="flow-num">4</span>The order reaches the kitchen</h3>
+          <p>It appears in the kitchen, ready to cook. Then the food goes out to table 4.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-cta">
+    <p class="foot-word">Think Tatanic Today.</p>
+    <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
+    <div class="contact">
+      <!-- add href="mailto:..." and href="https://wa.me/..." once the address and number are known -->
+      <a class="btn btn-ink"><img class="btn-icon" src="icons/large/buttons-email-us-144.png" alt="" width="24" height="24">Email Us</a>
+      <a class="btn btn-orange"><img class="btn-icon" src="icons/large/buttons-whatsapp-us-144.png" alt="" width="24" height="24">WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="foot-art">
+    <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
+    <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
+  </div>
+  <div class="foot-base">
+    <div class="foot-panel">
+      <nav class="foot-links" aria-label="All pages">
+        <div>
+          <h2>What we do</h2>
+          <ul>
+            <li><a href="waiter-bot.html" aria-current="page">Products, we make the devices</a></li>
+            <li><a href="wirely.html">Solutions, we connect the systems</a></li>
+            <li><a href="hub.html">Hub, buy it and use it</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tatan</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Company</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="foot-sign">
+        <img src="img/logo-cubed-type.svg" alt="Tatan" width="132" height="54">
+        <p class="foot-small">Tatan, Surabaya. Every product we make is one block in the Tatanic System.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

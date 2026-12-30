@@ -27,11 +27,52 @@
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     <nav class="top-nav" id="menu" aria-label="Main menu">
       <ul>
-        <li class="menu-home"><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="lab.html">Lab</a></li>
-        <li><a href="studio.html">Studio</a></li>
+        <li class="has-sub">
+          <a href="waiter-bot.html">Products</a>
+          <div class="sub" id="sub-products">
+            <ul>
+              <li><a href="waiter-bot.html"><img src="icons/products-hub-waiter-bot.png" srcset="icons/products-hub-waiter-bot@2x.png 2x, icons/products-hub-waiter-bot@3x.png 3x" alt="" width="34" height="34">Waiter Bot</a></li>
+              <li><a href="price-tag.html"><img src="icons/products-hub-digital-price-tag.png" srcset="icons/products-hub-digital-price-tag@2x.png 2x, icons/products-hub-digital-price-tag@3x.png 3x" alt="" width="34" height="34">Digital Price Tag</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="has-sub">
+          <a href="wirely.html">Solutions</a>
+          <div class="sub" id="sub-solutions">
+            <ul>
+              <li><a href="wirely.html"><img src="icons/solutions-wirely.png" srcset="icons/solutions-wirely@2x.png 2x, icons/solutions-wirely@3x.png 3x" alt="" width="34" height="34">Wirely</a></li>
+            </ul>
+          </div>
+        </li>
         <li><a href="hub.html">Hub</a></li>
-        <li><a href="about.html">About</a></li>
+        <li class="has-sub">
+          <a href="about.html">Company</a>
+          <!-- add href to Instagram, TikTok, Email and WhatsApp once the accounts, address and number are known -->
+          <div class="sub sub-wide" id="sub-company">
+            <div class="cols">
+            <div>
+            <p>Company</p>
+            <ul>
+              <li><a href="about.html"><img src="icons/about-person@3x.png" alt="" width="34" height="34">About</a></li>
+            </ul>
+            </div>
+            <div>
+            <p>Contacts</p>
+            <ul>
+              <li><a><img src="icons/large/buttons-email-us-144.png" alt="" width="34" height="34">Email</a></li>
+              <li><a><img src="icons/large/buttons-whatsapp-us-144.png" alt="" width="34" height="34">WhatsApp</a></li>
+            </ul>
+            </div>
+            <div>
+            <p>Socials</p>
+            <ul>
+              <li><a><img src="icons/social-instagram-link-camera@3x.png" alt="" width="34" height="34">Instagram</a></li>
+              <li><a><img src="icons/social-tiktok-link-phone-video@3x.png" alt="" width="34" height="34">TikTok</a></li>
+            </ul>
+            </div>
+            </div>
+          </div>
+        </li>
       </ul>
     </nav>
     <a class="btn btn-ink" href="#contact">Get in Touch!</a>
@@ -51,8 +92,8 @@
       <div class="hero-side">
         <p>We make devices and connect them to the systems you already use, for businesses that still run on older ones.</p>
         <div class="hero-actions">
-          <a class="btn btn-ink" href="#contact">Email Us</a>
-          <a class="btn btn-orange" href="#contact">WhatsApp Us</a>
+          <a class="btn btn-ink" href="#contact"><img class="btn-icon" src="icons/large/buttons-email-us-144.png" alt="" width="24" height="24">Email Us</a>
+          <a class="btn btn-orange" href="#contact"><img class="btn-icon" src="icons/large/buttons-whatsapp-us-144.png" alt="" width="24" height="24">WhatsApp Us</a>
         </div>
       </div>
     </div>
@@ -73,8 +114,8 @@
     <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
     <div class="contact">
       <!-- add href="mailto:..." and href="https://wa.me/..." once the address and number are known -->
-      <a class="btn btn-ink">Email Us</a>
-      <a class="btn btn-orange">WhatsApp Us</a>
+      <a class="btn btn-ink"><img class="btn-icon" src="icons/large/buttons-email-us-144.png" alt="" width="24" height="24">Email Us</a>
+      <a class="btn btn-orange"><img class="btn-icon" src="icons/large/buttons-whatsapp-us-144.png" alt="" width="24" height="24">WhatsApp Us</a>
     </div>
   </div>
   <div class="foot-art">
@@ -87,8 +128,8 @@
         <div>
           <h2>What we do</h2>
           <ul>
-            <li><a href="lab.html">Lab, we make the devices</a></li>
-            <li><a href="studio.html">Studio, we connect the systems</a></li>
+            <li><a href="waiter-bot.html">Products, we make the devices</a></li>
+            <li><a href="wirely.html">Solutions, we connect the systems</a></li>
             <li><a href="hub.html">Hub, buy it and use it</a></li>
           </ul>
         </div>
@@ -96,7 +137,7 @@
           <h2>Tatan</h2>
           <ul>
             <li><a href="index.html" aria-current="page">Home</a></li>
-            <li><a href="about.html">About</a></li>
+            <li><a href="about.html">Company</a></li>
           </ul>
         </div>
       </nav>

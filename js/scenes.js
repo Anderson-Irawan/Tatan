@@ -46,10 +46,10 @@
     /* Home: the four pieces are the four pages, stepped in height like the two Ts of the logo. */
     home(canvas) {
       const s = new Scene(canvas, [
-        { id: "about",  colour: "red",    ...D, level: 0,   href: "about.html",  label: { text: "About",  box: [3.5, 4.77, 2] },  pull: { z: 1 },   from: { z: 5, o: 0 } },
+        { id: "about",  colour: "red",    ...D, level: 0,   href: "about.html",  label: { text: "Company",  box: [3.5, 4.77, 2] },  pull: { z: 1 },   from: { z: 5, o: 0 } },
         { id: "hub",    colour: "pink",   ...C, level: 0.3, href: "hub.html",    label: { text: "Hub",    box: [0.23, 4.5, 2] },  pull: { z: 1 },  from: { z: 5, o: 0 } },
-        { id: "studio", colour: "blue",   ...B, level: 0.3, href: "studio.html", label: { text: "Studio", box: [3.77, 1.5, 2] },   pull: { z: 1 },  from: { z: 5, o: 0 } },
-        { id: "lab",    colour: "orange", ...A, level: 0.6, href: "lab.html",    label: { text: "Lab",    box: [0.5, 1.23, 2] },   pull: { z: 1 }, from: { z: 5, o: 0 } },
+        { id: "studio", colour: "blue",   ...B, level: 0.3, href: "wirely.html", label: { text: "Solutions", box: [3.77, 1.5, 2] },   pull: { z: 1 },  from: { z: 5, o: 0 } },
+        { id: "lab",    colour: "orange", ...A, level: 0.6, href: "waiter-bot.html",    label: { text: "Products",    box: [0.5, 1.23, 2] },   pull: { z: 1 }, from: { z: 5, o: 0 } },
       ], { onSeen: once((x) => build(x, document.documentElement.classList.contains("from-inside") ? 1.25 : document.documentElement.classList.contains("logo-intro") ? 1.35 : 0.45)), onLink: go, lean: 0.14 });
       /* scrolling on lifts the puzzle apart again, the pieces at the back highest */
       const hero = canvas.closest("section");
@@ -116,9 +116,9 @@
     /* Foot of every page: Lab, Studio and Hub locked together. */
     system(canvas) {
       return new Scene(canvas, [
-        { id: "lab", colour: "orange", ...LAB, href: "lab.html", pull: { z: 1 }, from: { z: 5, o: 0 } },
-        { id: "studio", colour: "blue", ...STUDIO, href: "studio.html", pull: { z: 1 }, from: { z: 5, o: 0 } },
-        { id: "hub", colour: "pink", ...HUB, href: "hub.html", pull: { z: 1 }, from: { z: 5, o: 0 } },
+        { id: "lab", colour: "orange", ...LAB, href: "waiter-bot.html", pull: { z: 1 }, from: { z: -4, o: 0 } },
+        { id: "studio", colour: "blue", ...STUDIO, href: "wirely.html", pull: { z: 1 }, from: { z: -4, o: 0 } },
+        { id: "hub", colour: "pink", ...HUB, href: "hub.html", pull: { z: 1 }, from: { z: -4, o: 0 } },
       ], { onSeen: once((x) => build(x, 0.3)), onLink: go });
     },
   };
