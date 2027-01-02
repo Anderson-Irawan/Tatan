@@ -1,0 +1,74 @@
+/* ---------- the Wirely demo: the screen on the left, its chapters on the right ---------- */
+.demo { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: var(--s3); align-items: stretch; margin: 0 var(--side); padding: var(--s3); background: url(../img/iso-grid.svg) var(--blue); border-radius: var(--r3); }
+.demo-screen { position: relative; align-self: center; aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); border-radius: var(--r2); isolation: isolate; }
+.demo-cam { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; transform-origin: 0 0; will-change: transform; }
+.demo-cam > [data-screen] { position: absolute; inset: 0; width: 1440px; height: 900px; max-width: none; }
+.demo:not(.is-live) .demo-cam { position: static; width: 100%; height: 100%; }
+.demo:not(.is-live) .demo-cam > [data-screen="home"] { position: static; width: 100%; height: 100%; object-fit: cover; }
+.demo:not(.is-live) :is(.demo-cam > :not([data-screen="home"]), .demo-arrow, .demo-play) { display: none; }
+.demo-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.demo.has-video :is(.demo-cam, .demo-arrow) { display: none; }
+
+/* the quotation, until there is a screenshot of the real one */
+.demo-quote { display: grid; align-content: center; justify-items: center; gap: var(--s4); background: var(--ink); color: var(--ink); }
+.demo-quote div { width: 820px; padding: 56px 64px; background: var(--paper); border-radius: 32px; font-size: 30px; }
+.demo-quote p { font-size: 44px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 28px; }
+.demo-quote dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.demo-quote :is(dt, dd) { padding: 16px 24px; background: var(--blue-soft); }
+.demo-quote dt { border-radius: 16px 0 0 16px; margin-right: -8px; }
+.demo-quote dd { border-radius: 0 16px 16px 0; margin-left: 0; text-align: right; }
+
+/* the buttons that work inside the screen */
+.demo-spot { position: absolute; border-radius: 12px; transition: background-color var(--quick); }
+@media (hover: hover) { .demo-spot:hover { background: rgb(242 96 42 / .32); } }
+.demo-spot:focus-visible { outline: 4px solid var(--orange); outline-offset: 0; }
+
+.spot-plan { left: 24px; top: 545px; width: 188px; height: 40px; }
+.spot-stock { left: 24px; top: 340px; width: 188px; height: 40px; }
+.spot-quote { left: 24px; top: 586px; width: 188px; height: 40px; }
+.spot-task { left: 24px; top: 504px; width: 188px; height: 40px; }
+.spot-3d { left: 1052px; top: 134px; width: 62px; height: 40px; }
+.demo:not(.sees-plan) .spot-3d { display: none; }
+
+/* the pointer. It waits with a slow pulse when the next click is the visitor's */
+.demo-arrow { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.demo-arrow svg { position: absolute; top: -3px; left: -3px; width: 42px; height: 42px; max-width: none; overflow: visible; }
+.demo-arrow::before { content: ""; position: absolute; top: -34px; left: -34px; width: 68px; height: 68px; border-radius: 50%; background: var(--orange); opacity: calc((1 - var(--ring, 1)) * .8); transform: scale(calc(.2 + var(--ring, 1))); }
+.demo.is-waiting .demo-arrow::before { animation: demo-wait 1.5s ease-out infinite; }
+@keyframes demo-wait { 0% { opacity: .85; transform: scale(.25); } 80%, 100% { opacity: 0; transform: scale(1.15); } }
+
+.demo-play { position: absolute; left: var(--s2); bottom: var(--s2); display: grid; place-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform var(--calm) var(--spring); }
+@media (hover: hover) { .demo-play:hover { transform: scale(1.1); } }
+.demo-play:active { transform: scale(.92); }
+.demo-play svg { width: 22px; height: 22px; fill: currentColor; }
+.demo .i-pause, .demo.is-playing .i-play { display: none; }
+.demo.is-playing .i-pause { display: block; }
+
+/* the chapters: the open one fills up as it plays */
+.demo-chapters { display: flex; flex-direction: column; gap: var(--join); }
+.demo-chapter { position: relative; display: grid; align-content: center; overflow: hidden; flex: 1 1 56px; border-radius: var(--r1); background: #4C64EB; color: var(--paper); transition: flex-grow var(--calm) var(--slide), background-color var(--quick), color var(--quick); }
+.demo-chapter::before { content: ""; position: absolute; inset: 0; background: var(--blue-soft); transform: scaleX(0); transform-origin: 0 50%; }
+.demo-chapter button { position: relative; width: 100%; min-height: 52px; padding: var(--s1) var(--s3); text-align: left; font-size: var(--tier-4); font-weight: 500; line-height: 1.25; }
+.demo-chapter button::after { content: ""; position: absolute; inset: -400px 0; }
+.demo-chapter p { position: relative; padding: 0 var(--s3) var(--s3); line-height: 1.5; }
+.demo.is-live .demo-chapter:not(.is-on) p { display: none; }
+.demo-chapter.is-on, .demo:not(.is-live) .demo-chapter { flex-grow: 5; background: var(--paper); color: var(--ink); }
+.demo-chapter.is-on::before { transform: scaleX(var(--done, 0)); }
+.demo-chapter.is-on button { font-size: var(--tier-3); letter-spacing: -0.02em; }
+@media (hover: hover) { .demo-chapter:not(.is-on):hover { background: #6A7EF0; } }
+.demo-chapter button:focus-visible { outline-offset: -6px; }
+
+.demo-note { padding: var(--s2) var(--side) 0; }
+.after-demo { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s4); align-items: end; padding: var(--s6) var(--side) 0; }
+.after-demo .lead { max-width: 26em; }
+
+@media (max-width: 860px) {
+  .demo { grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin: 0 var(--s1); padding: var(--s1); }
+  .demo-screen { width: 100%; }
+  .demo-chapter { flex: none; border-radius: var(--btn); }
+  .demo-chapters { padding: var(--s1); }
+  .demo-chapter button { padding-inline: var(--s2); }
+  .demo-chapter p { padding: 0 var(--s2) var(--s2); }
+  .after-demo { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+}
+@media (max-width: 600px) { .demo-screen { aspect-ratio: 4 / 5; } }

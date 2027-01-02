@@ -12,16 +12,17 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/pages.css">
 <link rel="stylesheet" href="css/puzzle.css">
+<link rel="stylesheet" href="css/home-board.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
 <script type="module" src="js/puzzle.js"></script>
 <script src="js/start.js"></script>
-<script src="js/blocks.js" defer></script>
-<script src="js/scenes.js" defer></script>
 <script src="js/wave.js" defer></script>
 <script src="js/intro.js" defer></script>
+<script src="js/board.js" defer></script>
+<script type="module" src="js/mosaic.js"></script>
 <script src="js/site.js" defer></script>
 </head>
-<body class="page-home">
+<body class="page-home home-board">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
@@ -35,7 +36,6 @@
           <div class="sub" id="sub-products">
             <ul>
               <li><a href="waiter-bot.html"><img src="icons/products-hub-waiter-bot.png" srcset="icons/products-hub-waiter-bot@2x.png 2x, icons/products-hub-waiter-bot@3x.png 3x" alt="" width="34" height="34">Waiter Bot</a></li>
-              <li><a href="price-tag.html"><img src="icons/products-hub-digital-price-tag.png" srcset="icons/products-hub-digital-price-tag@2x.png 2x, icons/products-hub-digital-price-tag@3x.png 3x" alt="" width="34" height="34">Digital Price Tag</a></li>
             </ul>
           </div>
         </li>
@@ -82,27 +82,19 @@
   </div>
 </header>
 
-<canvas class="wave page-wave" aria-hidden="true"></canvas>
-
 <main id="main">
-  <section class="hero hero-home">
-    <div class="hero-stage">
-      <canvas class="hero-scene" data-scene="home" aria-hidden="true"></canvas>
-      <noscript><img class="hero-scene" src="img/blocks-cover.svg" alt=""></noscript>
-    </div>
-    <div class="hero-band">
-      <h1>Simple Systems for Puzzling Problems</h1>
-      <div class="hero-side">
-        <p>We make devices and connect them to the systems you already use, for businesses that still run on older ones.</p>
-        <div class="hero-actions">
-          <a class="btn btn-ink" href="#contact"><img class="btn-icon" src="icons/buttons-email-us@3x.png" alt="" width="24" height="24">Email Us</a>
-          <a class="btn btn-orange" href="#contact"><img class="btn-icon" src="icons/buttons-whatsapp-us@3x.png" alt="" width="24" height="24">WhatsApp Us</a>
-        </div>
-      </div>
-    </div>
+  <!-- Every page is a piece, locked around the logo. The layout is the grid in css/home-board.css;
+       js/board.js cuts the jigsaw edges from it and js/mosaic.js turns the pieces into 3D. -->
+  <section class="board" aria-label="Start here">
+    <div class="tile tile-logo"><img src="img/logo-mono-mark.svg" alt="Tatan" width="120" height="120"></div>
+    <a class="tile tile-title" href="#reel"><h1>Simple Systems for Puzzling Problems</h1></a>
+    <a class="tile tile-bot" href="waiter-bot.html"><b>Waiter Bot</b><img src="icons/large/products-hub-waiter-bot.png" alt="" width="288" height="288"></a>
+    <a class="tile tile-wirely" href="wirely.html"><b>Wirely</b><img src="icons/large/solutions-wirely.png" alt="" width="288" height="288"></a>
+    <a class="tile tile-hub" href="hub.html"><b>Hub</b><img src="icons/large/hub-build-kits.png" alt="" width="288" height="288"></a>
+    <a class="tile tile-company" href="about.html"><b>Company</b><img src="icons/large/about-person.png" alt="" width="288" height="288"></a>
   </section>
 
-  <section class="process" id="how" aria-label="Showreel">
+  <section class="process" id="reel" aria-label="Showreel">
     <div class="reel">
       <!-- Showreel: save the video as media/showreel.mp4 -->
       <video src="media/showreel.mp4" muted loop playsinline controls preload="metadata" aria-label="Tatan showreel"></video>

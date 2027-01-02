@@ -2,6 +2,16 @@
 
 Draft 6, 29 December 2026. Written for Anderson and for a Claude Code session in VS Code that has no other context.
 
+## Changed on 2 January 2027 (drafts 7 to 10)
+
+- Digital price tags are gone: the page, the menu entry, the Hub card, the icons, the styles and the script. The Hub's Promo screen stays.
+- The home page opens on a full screen of 3D puzzle pieces around the Tatan mark. The mark has no hexagon there, and no puzzle piece is black, on the board or between pages. The pieces match Tito, Tama and Tari under "Think Tatanic Today": thick soft blocks that touch, in the same colours, seen from the same camera angle as `js/puzzle.js`. Don't flatten them or put white gaps back. `--fill`, `--side` and `--up` in `css/home-board.css` set each piece's face, walls and height. Keep it to few pieces, one short title and one picture each, and tight joints.
+- The menu stays on top on every page, the home page included. The pieces fit in the space below it: `--bar` in `css/home-board.css` is its height.
+- Clicking a piece makes it grow to fill the screen, and the next page comes out from under that colour (`from-tile` in `js/start.js` and `css/base.css`).
+- Wirely has a demo that plays by itself and answers clicks, made from the screenshots with anime.js. It replaces the scrolling five steps. The quotation screen in it is drawn, because there is no screenshot of the real one.
+
+The sections below were written for draft 6, so page names and some files have changed since.
+
 ## Start here
 
 1. Open the `tatan-website` folder in VS Code.
@@ -15,14 +25,14 @@ A five-page site for Tatan, the tech company Anderson is starting with Andrew in
 | Page | Colour | What it says |
 |---|---|---|
 | `index.html` | white | Tagline, how we think, which arm fits you |
-| `lab.html` | orange | Lab makes the devices: Waiter Bot, digital price tags and promo screens |
+| `lab.html` | orange | Lab makes the devices: Waiter Bot and promo screens |
 | `studio.html` | blue | Studio connects the systems: AI systems, integrations, tatanCare |
 | `hub.html` | pink | Hub sells finished products from Lab and Studio |
 | `about.html` | red | The mission, three habits, the founders |
 
 ## The idea behind the motion
 
-The owner's scattered pieces (stock book, order chats, till, price tags) are tidied, then Tatan's blocks lock in around them. Cream blocks are what the owner already has. Coloured blocks are Tatan. The four blocks on the home page are also links to the other four pages.
+The owner's scattered pieces (stock book, order chats, till) are tidied, then Tatan's blocks lock in around them. Cream blocks are what the owner already has. Coloured blocks are Tatan. The four blocks on the home page are also links to the other four pages.
 
 ## Decisions Anderson has made
 

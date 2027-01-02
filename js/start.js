@@ -7,6 +7,14 @@ document.documentElement.classList.add("js");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const root = document.documentElement;
   try {
+    /* opened from a piece of the home page: the page comes out from under that piece's colour */
+    const tile = sessionStorage.getItem("tile");
+    if (tile) {
+      sessionStorage.removeItem("tile");
+      root.style.setProperty("--tile", tile);
+      root.classList.add("from-tile");
+      return;
+    }
     const first = /[?&]intro\b/.test(location.search) || !sessionStorage.getItem("introSeen");
     if (!first && !sessionStorage.getItem("arriving")) return;
     sessionStorage.setItem("introSeen", "1");

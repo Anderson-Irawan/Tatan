@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/pages.css">
 <link rel="stylesheet" href="css/puzzle.css">
+<link rel="stylesheet" href="css/demo.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
 <script type="module" src="js/puzzle.js"></script>
 <script src="js/start.js"></script>
@@ -20,6 +21,8 @@
 <script src="js/wave.js" defer></script>
 <script src="js/intro.js" defer></script>
 <script src="js/site.js" defer></script>
+<script src="js/vendor/anime.umd.min.js" defer></script>
+<script src="js/demo.js" defer></script>
 </head>
 <body class="page-lab">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +38,6 @@
           <div class="sub" id="sub-products">
             <ul>
               <li><a href="waiter-bot.html"><img src="icons/products-hub-waiter-bot.png" srcset="icons/products-hub-waiter-bot@2x.png 2x, icons/products-hub-waiter-bot@3x.png 3x" alt="" width="34" height="34">Waiter Bot</a></li>
-              <li><a href="price-tag.html"><img src="icons/products-hub-digital-price-tag.png" srcset="icons/products-hub-digital-price-tag@2x.png 2x, icons/products-hub-digital-price-tag@3x.png 3x" alt="" width="34" height="34">Digital Price Tag</a></li>
             </ul>
           </div>
         </li>
@@ -86,56 +88,42 @@
   <section class="prod-hero">
     <h1>Wirely</h1>
     <p class="lead">Design the home, check the stock, send the quote.</p>
-    <p class="state">The interface is in Indonesian.</p>
     <a class="btn btn-ink" href="#contact">Ask about it</a>
   </section>
 
-  <div class="prod-stage">
-        <img src="img/wirely/dashboard.jpg" alt="Wirely dashboard with two warehouses drawn in 3D and their stock value" width="1440" height="900">
-  </div>
-
-  <section class="flow">
-    <h2>From the first drawing to the finished job</h2>
-    <p class="lead">Our service is simplified and interactive. One job stays in one place from start to finish. Purchasing and a dashboard are in there too.</p>
-    <div class="story">
-      <div class="story-stage">
-        <div class="job">
-          <p class="passed in"><span class="only-1">You draw the rooms</span><span class="only-2">Floor plan from step 1</span><span class="only-3">Parts list from the plan</span><span class="only-4">Parts list and stock</span><span class="only-5">The same job</span></p>
-          <span class="link l-in" aria-hidden="true"><i></i></span>
-          <div class="screen-stack">
-            <img class="view v1" src="img/wirely/plan-2d.jpg" alt="A floor plan with lights and wiring beside its parts list" width="1440" height="900" loading="lazy">
-            <img class="view v2" src="img/wirely/plan-3d.jpg" alt="The floor plan shown in 3D" width="1440" height="900" loading="lazy">
-            <img class="view v3" src="img/wirely/stock.jpg" alt="A table of stock with quantities and status" width="1440" height="900" loading="lazy">
-            <div class="view v4 quote"><p class="station-name">Quotation</p><ul><li><span>Items</span><span>From the floor plan</span></li><li><span>Status</span><span>Tracked</span></li><li><span>Payments</span><span>Tracked</span></li><li><span>Copy</span><span>PDF</span></li></ul></div>
-            <img class="view v5" src="img/wirely/tasks.jpg" alt="A task board with four columns" width="1440" height="900" loading="lazy">
-          </div>
-          <span class="link l-out" aria-hidden="true"><i></i></span>
-          <p class="passed out"><span class="only-1">A parts list</span><span class="only-2">A home the customer can see</span><span class="only-3">What you have, and what is short</span><span class="only-4">A quotation for the customer</span><span class="only-5">A finished job</span></p>
-        </div>
+  <section class="demo" aria-label="Wirely demo">
+    <div class="demo-screen">
+      <div class="demo-cam">
+        <img data-screen="home" src="img/wirely/dashboard.jpg" alt="Wirely dashboard with two warehouses drawn in 3D and their stock value" width="1440" height="900">
+        <div data-screen="plan"><img src="img/wirely/plan-2d.jpg" alt="A floor plan with lights and wiring beside its parts list" width="1440" height="900"></div>
+        <img data-screen="house" src="img/wirely/plan-3d.jpg" alt="The floor plan shown in 3D" width="1440" height="900">
+        <img data-screen="stock" src="img/wirely/stock.jpg" alt="A table of stock with quantities and status" width="1440" height="900">
+        <div data-screen="again"><img src="img/wirely/plan-2d.jpg" alt="" width="1440" height="900"></div>
+        <div data-screen="quote" class="demo-quote"><div><p>Quotation</p><dl><dt>Items</dt><dd>From the floor plan</dd><dt>Status</dt><dd>Tracked</dd><dt>Payments</dt><dd>Tracked</dd><dt>Copy</dt><dd>PDF</dd></dl></div></div>
+        <img data-screen="tasks" src="img/wirely/tasks.jpg" alt="A task board with four columns" width="1440" height="900">
+        <button class="demo-spot spot-plan" type="button" data-to="0" aria-label="Open the floor plan"></button>
+        <button class="demo-spot spot-stock" type="button" data-to="2" aria-label="Open the stock"></button>
+        <button class="demo-spot spot-quote" type="button" data-to="3" aria-label="Open the quotation"></button>
+        <button class="demo-spot spot-task" type="button" data-to="4" aria-label="Open the tasks"></button>
+        <button class="demo-spot spot-3d" type="button" data-to="1" aria-label="Show the plan in 3D"></button>
       </div>
-      <ol class="story-steps">
-        <li class="step">
-          <h3><span class="flow-num">1</span>Draw the floor plan</h3>
-          <p>Draw the rooms and place lights, switches and smart devices. The list of parts builds itself.</p>
-        </li>
-        <li class="step">
-          <h3><span class="flow-num">2</span>Show the customer in 3D</h3>
-          <p>They see the home before anything is installed.</p>
-        </li>
-        <li class="step">
-          <h3><span class="flow-num">3</span>Check the stock</h3>
-          <p>See what is left and what is reserved, and get warned when stock runs low.</p>
-        </li>
-        <li class="step">
-          <h3><span class="flow-num">4</span>Send the quotation</h3>
-          <p>Build the quote from the floor plan, then track its status and payments, and print it to PDF.</p>
-        </li>
-        <li class="step">
-          <h3><span class="flow-num">5</span>Follow the project</h3>
-          <p>Tasks, checklists, who is doing what and when it is due, until the job is done.</p>
-        </li>
-      </ol>
+      <span class="demo-arrow" aria-hidden="true"><svg viewBox="0 0 34 34"><path d="M3 3l9.5 26 4.6-10.4L27.5 14z" fill="#F2602A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></span>
+      <button class="demo-play" type="button" aria-label="Play the demo"><svg class="i-play" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3.2v15.6a1 1 0 0 0 1.5.9l12.5-7.800a1 1 0 0 0 0-1.800L7.500 2.300A1 1 0 0 0 6 3.2z"/></svg><svg class="i-pause" viewBox="0 0 22 22" aria-hidden="true"><rect x="4" y="3" width="5" height="16" rx="1.5"/><rect x="13" y="3" width="5" height="16" rx="1.5"/></svg></button>
     </div>
+    <!-- data-at is only used with a real recording: the second at which the chapter starts -->
+    <ol class="demo-chapters">
+      <li class="demo-chapter is-on" data-at="0"><button type="button">Draw the floor plan</button><p>Draw the rooms and place lights, switches and smart devices. The list of parts builds itself.</p></li>
+      <li class="demo-chapter" data-at="8"><button type="button">Show the customer in 3D</button><p>They see the home before anything is installed.</p></li>
+      <li class="demo-chapter" data-at="16"><button type="button">Check the stock</button><p>See what is left and what is reserved, and get warned when stock runs low.</p></li>
+      <li class="demo-chapter" data-at="24"><button type="button">Send the quotation</button><p>Build the quote from the floor plan, then track its status and payments, and print it to PDF.</p></li>
+      <li class="demo-chapter" data-at="32"><button type="button">Follow the project</button><p>Tasks, checklists, who is doing what and when it is due, until the job is done.</p></li>
+    </ol>
+  </section>
+  <p class="state demo-note">Press a chapter, or the buttons inside the screen. The interface is in Indonesian.</p>
+
+  <section class="after-demo">
+    <h2>From the first drawing to the finished job</h2>
+    <p class="lead">One job stays in one place from start to finish. Purchasing and a dashboard are in there too.</p>
   </section>
 </main>
 

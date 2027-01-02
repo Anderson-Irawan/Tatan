@@ -1,4 +1,4 @@
-# Tatan website, draft 6 (English, no cream backgrounds)
+# Tatan website, draft 10 (puzzle home page, Wirely demo)
 
 Continuing the build? Read `HANDOFF.md` first.
 
@@ -6,7 +6,10 @@ Plain HTML, CSS and JavaScript. No framework and no build step. Open `index.html
 
 | File | What it holds |
 |---|---|
-| `index.html`, `lab.html`, `studio.html`, `hub.html`, `about.html` | The five pages |
+| `index.html`, `waiter-bot.html`, `wirely.html`, `hub.html`, `about.html` | The five pages |
+| `css/home-board.css`, `js/board.js`, `js/mosaic.js` | The home page puzzle. The layout is the grid in the CSS; `board.js` cuts the edges and keeps a flat version; `mosaic.js` draws it in 3D with three.js |
+| `css/demo.css`, `js/demo.js` | The Wirely demo. How to swap in a real screen recording is at the top of `demo.js` |
+| `js/vendor/anime.umd.min.js` | anime.js 4.5.0, MIT licence, used only by the Wirely demo |
 | `css/base.css` | Colours, type sizes, spacing, buttons, the menu, the closing section and the foot |
 | `css/pages.css` | Each page's own sections |
 | `js/blocks.js` | The 3D block engine: outline, turning, shading, spring motion, dragging |

@@ -7,8 +7,8 @@
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const scenes = window.TatanScenes || {};
 
-  /* ---------- page change: black puzzle pieces drop from the top until the screen is black. The next
-     page starts on that black, and the logo (js/intro.js) comes up on it. ---------- */
+  /* ---------- page change: blue puzzle pieces drop from the top until the screen is blue. The next
+     page starts on that blue, and the logo (js/intro.js) comes up on it. ---------- */
   const COVER_MS = 350, DROP_MS = 190;
   const KNOB = 0.15, DEEP = 0.24;          /* half the width of a knob and how far it reaches, in tiles */
   const root = document.documentElement;
@@ -33,7 +33,7 @@
   }
 
   function pieces(done) {
-    const ink = getComputedStyle(root).getPropertyValue("--ink").trim();
+    const colour = getComputedStyle(root).getPropertyValue("--blue").trim();
     const cv = document.createElement("canvas");
     cv.className = "cover";
     cv.setAttribute("aria-hidden", "true");
@@ -60,7 +60,7 @@
     }
     const draw = (t) => {
       c.clearRect(0, 0, vw, vh);
-      c.fillStyle = c.strokeStyle = ink;
+      c.fillStyle = c.strokeStyle = colour;
       c.lineWidth = 1;                         /* closes the hairline gap between two neighbours */
       for (const p of all) {
         const k = Math.max(0, Math.min(1, (t - p.at) / DROP_MS));
@@ -244,25 +244,6 @@
     };
     whenSeen(talk, play, 0.3);
     $("#talk-again").addEventListener("click", play);
-  }
-
-  /* ---------- price tags: the shelf changes its own prices ---------- */
-  const shelf = $("#shelf");
-  if (shelf) {
-    const keys = $$("[data-price]", shelf), goods = $$(".good", shelf);
-    keys.forEach((key) => key.addEventListener("click", () => {
-      if (key.getAttribute("aria-pressed") === "true") return;
-      keys.forEach((k) => k.setAttribute("aria-pressed", String(k === key)));
-      goods.forEach((good, i) => {
-        const price = $("b", good), wait = i * 110;
-        turn(price, price.dataset[key.dataset.price], wait);
-        setTimeout(() => {
-          $(".tag", good).classList.toggle("is-promo", key.dataset.price === "promo");
-          good.classList.add("is-changing");
-          setTimeout(() => good.classList.remove("is-changing"), 200);
-        }, still.matches ? 0 : wait + 120);
-      });
-    }));
   }
 
   /* ---------- studio: one price, everywhere ---------- */

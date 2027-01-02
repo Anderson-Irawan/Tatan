@@ -9,6 +9,7 @@
   const FOCUS = [730, 408], ROOM = 89.9;   /* the point inside it with the most room: the zoom goes in there */
 
   const PAPER = 255, INK = 20;              /* the grey level of the white and of the dark */
+  const PIECES = [45, 73, 230];             /* --blue: the colour of the pieces that cover the screen between pages */
   const SIZE = .5;                          /* how big the build is on screen */
   const SPEED = 3.5, SPEED_INSIDE = 7;      /* the build timings below are played this much faster: on a first visit, and between pages */
   const SLOW_OPEN = 3;                      /* between pages, the logo enlarges this many times slower than it is built */
@@ -53,7 +54,7 @@
     face(poly.map((p) => at(p, level + 1)), [255, 122, 61]);
   }
 
-  window.TatanIntro = (dark = false) => {   /* dark: the screen is already black, from the pieces */
+  window.TatanIntro = (dark = false) => {   /* dark: the screen is already covered, by the blue pieces */
     const root = document.documentElement;
     const cv = document.createElement("canvas");
     cv.className = "cover";
@@ -73,7 +74,7 @@
       c.setTransform(d, 0, 0, d, 0, 0);
       c.globalCompositeOperation = "source-over";
       c.globalAlpha = 1;
-      c.fillStyle = "rgb(" + [ground, ground, ground].join() + ")";
+      c.fillStyle = "rgb(" + (dark ? PIECES : [ground, ground, ground]).join() + ")";
       c.fillRect(0, 0, w, h);
 
       /* the camera: centred on the mark, then into it, far enough that its inside covers the screen */
