@@ -109,23 +109,49 @@
   addEventListener("pageshow", (e) => { if (!e.persisted) return; leaving = false; $$(".cover").forEach((c) => c.remove()); });
 
   /* ---------- Products and Solutions in the menu open a list ---------- */
-  $$(".has-sub").forEach((has) => {
+  /* one list at a time, and they all go once the page has moved this far since the last one opened */
+  const SCROLL_AWAY = 150;
+  const drops = $$(".has-sub");
+  let openedAt = 0;
+  const shut = (has) => { has.classList.remove("is-open"); $(":scope > a", has).setAttribute("aria-expanded", "false"); };
+  const shutOthers = (has) => drops.forEach((other) => { if (other !== has) shut(other); });
+
+  drops.forEach((has) => {
     const top = $(":scope > a", has);
-    const show = (yes) => { has.classList.toggle("is-open", yes); top.setAttribute("aria-expanded", String(yes)); };
     top.setAttribute("aria-expanded", "false");
     top.setAttribute("aria-controls", $(".sub", has).id);
     /* kept from the handlers on the document, which would follow the link or shut the burger */
-    top.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); show(!has.classList.contains("is-open")); });
-    document.addEventListener("click", (e) => { if (!has.contains(e.target) || e.target.closest(".sub a")) show(false); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && has.classList.contains("is-open")) { show(false); top.focus(); } });
+    top.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const yes = !has.classList.contains("is-open");
+      shutOthers(has);
+      has.classList.remove("is-shut");
+      has.classList.toggle("is-open", yes);
+      top.setAttribute("aria-expanded", String(yes));
+      openedAt = scrollY;
+    });
+    /* a mouse opens a list just by resting on the word, so that has to shut the others too */
+    has.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse") return; shutOthers(has); openedAt = scrollY; });
+    has.addEventListener("pointerleave", () => has.classList.remove("is-shut"));
+    document.addEventListener("click", (e) => { if (!has.contains(e.target) || e.target.closest(".sub a")) shut(has); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && has.classList.contains("is-open")) { shut(has); top.focus(); } });
   });
+
+  addEventListener("scroll", () => {
+    if (Math.abs(scrollY - openedAt) < SCROLL_AWAY) return;
+    drops.forEach((has) => {
+      shut(has);
+      if (has.matches(":hover")) has.classList.add("is-shut");   /* the mouse is still there, so hover alone would keep it open */
+    });
+  }, { passive: true });
 
   /* ---------- the burger menu on narrow screens ---------- */
   const burger = $(".burger"), menu = $("#menu");
   if (burger && menu) {
     const open = (yes) => { burger.setAttribute("aria-expanded", String(yes)); menu.classList.toggle("is-open", yes); };
     const isOpen = () => burger.getAttribute("aria-expanded") === "true";
-    burger.addEventListener("click", () => open(!isOpen()));
+    burger.addEventListener("click", () => { openedAt = scrollY; open(!isOpen()); });
+    addEventListener("scroll", () => { if (isOpen() && Math.abs(scrollY - openedAt) >= SCROLL_AWAY) open(false); }, { passive: true });
     /* a tap on a link or anywhere outside the bar puts the menu away */
     document.addEventListener("click", (e) => { if (e.target.closest("#menu a") || !e.target.closest(".top-bar")) open(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { open(false); burger.focus(); } });

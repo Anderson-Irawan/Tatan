@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tatan puzzle demo</title>
+  <link rel="stylesheet" href="css/puzzle.css">
+  <style>body { margin: 0; padding: 4rem 1.5rem; display: grid; gap: 5rem; background: #fff; }</style>
+
+  <!-- STEP 1: copy these two scripts into your <head>, along with the stylesheet above -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/puzzle.js"></script>
+</head>
+<body>
+
+  <!-- STEP 2: paste any of these where you want the pieces to appear -->
+
+  <!-- Characters, turning a corner -->
+  <div class="puzzle puzzle--corner" data-puzzle="characters-corner">
+    <img src="assets/puzzle/characters-corner.webp" alt="Tito, Tama and Tari, three smiling puzzle pieces joined together">
+  </div>
+
+  <!-- Characters, side by side -->
+  <div class="puzzle puzzle--row" data-puzzle="characters-row">
+    <img src="assets/puzzle/characters-row.webp" alt="Tito, Tama and Tari joined side by side">
+  </div>
+
+  <!-- Characters, stacked -->
+  <div class="puzzle puzzle--stacked" data-puzzle="characters-stacked">
+    <img src="assets/puzzle/characters-stacked.webp" alt="Tito, Tama and Tari stacked on top of each other">
+  </div>
+
+  <!-- Home page square. data-links makes the pieces clickable: change the addresses to your own pages -->
+  <div class="puzzle puzzle--flat" data-puzzle="home" data-grid
+       data-links='{"set1-orange":"/products","set1-blue":"/solutions","set1-pink":"/hub","set1-red":"/company"}'>
+    <img src="assets/puzzle/home.webp" alt="Four puzzle pieces labelled Products, Solutions, Hub and Company">
+  </div>
+
+  <!-- About page -->
+  <div class="puzzle puzzle--flat" data-puzzle="about" data-grid>
+    <img src="assets/puzzle/about.webp" alt="Four puzzle pieces, with the red one labelled You">
+  </div>
+
+  <!-- Plain row of three -->
+  <div class="puzzle puzzle--flat" data-puzzle="row" data-grid>
+    <img src="assets/puzzle/row.webp" alt="Orange, blue and pink puzzle pieces in a row">
+  </div>
+
+</body>
+</html>

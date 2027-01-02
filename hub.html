@@ -11,6 +11,9 @@
 <link rel="preload" href="fonts/poppins-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/puzzle.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module" src="js/puzzle.js"></script>
 <script src="js/start.js"></script>
 <script src="js/blocks.js" defer></script>
 <script src="js/scenes.js" defer></script>
@@ -59,8 +62,8 @@
             <div>
             <p>Contacts</p>
             <ul>
-              <li><a><img src="icons/large/buttons-email-us-144.png" alt="" width="34" height="34">Email</a></li>
-              <li><a><img src="icons/large/buttons-whatsapp-us-144.png" alt="" width="34" height="34">WhatsApp</a></li>
+              <li><a><img src="icons/buttons-email-us@3x.png" alt="" width="34" height="34">Email</a></li>
+              <li><a><img src="icons/buttons-whatsapp-us@3x.png" alt="" width="34" height="34">WhatsApp</a></li>
             </ul>
             </div>
             <div>
@@ -142,13 +145,14 @@
     <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
     <div class="contact">
       <!-- add href="mailto:..." and href="https://wa.me/..." once the address and number are known -->
-      <a class="btn btn-ink"><img class="btn-icon" src="icons/large/buttons-email-us-144.png" alt="" width="24" height="24">Email Us</a>
-      <a class="btn btn-orange"><img class="btn-icon" src="icons/large/buttons-whatsapp-us-144.png" alt="" width="24" height="24">WhatsApp Us</a>
+      <a class="btn btn-ink"><img class="btn-icon" src="icons/buttons-email-us@3x.png" alt="" width="24" height="24">Email Us</a>
+      <a class="btn btn-orange"><img class="btn-icon" src="icons/buttons-whatsapp-us@3x.png" alt="" width="24" height="24">WhatsApp Us</a>
     </div>
   </div>
   <div class="foot-art">
-    <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
-    <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
+    <div class="puzzle puzzle--row" data-puzzle="characters-row">
+      <img src="assets/puzzle/characters-row.webp" alt="Tito, Tama and Tari, three smiling puzzle pieces joined side by side">
+    </div>
   </div>
   <div class="foot-base">
     <div class="foot-panel">

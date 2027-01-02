@@ -13,6 +13,8 @@ Plain HTML, CSS and JavaScript. No framework and no build step. Open `index.html
 | `js/scenes.js` | Every block scene. Shapes are drawn with `#` marks, so you can edit them by eye |
 | `js/wave.js` | The liquid halftone. Colour comes from `--dot` in the CSS; `SPEED` and `DRIFT` at the top set the pace and the current |
 | `js/site.js` | Page changes, the scroll story and the small demos |
+| `js/puzzle.js`, `css/puzzle.css`, `assets/puzzle/` | The 3D puzzle pieces under "Think Tatanic Today". Needs a local server and an internet connection (three.js); otherwise a still image shows. `puzzle-demo.html` shows every set |
+| `icons/` | Website icons: 1x, 2x, 3x, and 512px in `icons/large/` |
 | `img/`, `fonts/` | Logo files and block art from the brand guidelines, and Poppins (OFL) |
 
 ## Backgrounds

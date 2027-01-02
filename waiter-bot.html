@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <title>Waiter Bot | Tatan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Waiter Bot greets guests, takes their order by voice and suggests something extra. A Tatan prototype.">
+<meta name="description" content="Waiter Bot greets guests, takes their order by voice and suggests something extra.">
 <!-- Draft: remove the noindex line when the site goes live -->
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo-cubed-mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/poppins-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/puzzle.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module" src="js/puzzle.js"></script>
 <script src="js/start.js"></script>
 <script src="js/blocks.js" defer></script>
 <script src="js/scenes.js" defer></script>
@@ -59,8 +62,8 @@
             <div>
             <p>Contacts</p>
             <ul>
-              <li><a><img src="icons/large/buttons-email-us-144.png" alt="" width="34" height="34">Email</a></li>
-              <li><a><img src="icons/large/buttons-whatsapp-us-144.png" alt="" width="34" height="34">WhatsApp</a></li>
+              <li><a><img src="icons/buttons-email-us@3x.png" alt="" width="34" height="34">Email</a></li>
+              <li><a><img src="icons/buttons-whatsapp-us@3x.png" alt="" width="34" height="34">WhatsApp</a></li>
             </ul>
             </div>
             <div>
@@ -83,7 +86,6 @@
   <section class="prod-hero">
     <h1>Waiter Bot</h1>
     <p class="lead">Waiter Bot greets guests, takes their order by voice, then suggests something extra. Nobody has to touch a screen.</p>
-    <p class="state">The prototype is running. Waiter Bot is a working name.</p>
     <a class="btn btn-ink" href="#contact">Ask about it</a>
   </section>
 
@@ -110,7 +112,7 @@
           <li class="say say-guest"><b>Guest</b>Iced tea.</li>
           <li class="say say-order"><b>Order for table 4</b>1 spicy nasi goreng<br>1 iced tea<span>Sent to the kitchen</span></li>
       </ul>
-      <div class="talk-foot"><span>Sample conversation</span><button class="btn btn-ink" id="talk-again" type="button">Play again</button></div>
+      <div class="talk-foot"><button class="btn btn-ink" id="talk-again" type="button">Play again</button></div>
     </div>
 
   </div>
@@ -146,7 +148,6 @@
             </div>
           </div>
         </div>
-        <p class="sample">Sample order</p>
       </div>
       <ol class="story-steps">
         <li class="step">
@@ -168,6 +169,52 @@
       </ol>
     </div>
   </section>
+  <section class="versions" aria-labelledby="versions-title">
+    <h2 id="versions-title">Two versions</h2>
+    <p class="lead">Choose the one that suits your tables.</p>
+    <ul class="plans">
+      <li>
+        <h3>Simplified</h3>
+        <p>A fixed face and no screen, powered by a USB-C cable. Best for tables near a power socket.</p>
+      </li>
+      <li>
+        <h3>Interactive</h3>
+        <p>An animated face on a screen and a rechargeable battery. Best for tables without a cable.</p>
+      </li>
+    </ul>
+    <div class="spec">
+      <h3 id="spec-title">Feature breakdown</h3>
+      <table aria-labelledby="spec-title">
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Simplified</th><th scope="col">Interactive</th></tr>
+        </thead>
+        <tbody>
+          <tr class="spec-group"><th colspan="3" scope="colgroup">Face and screen</th></tr>
+          <tr><th scope="row">Face</th><td>Fixed, does not move</td><td>Animated, shows what the robot is doing</td></tr>
+          <tr><th scope="row">Screen</th><td><span class="mark is-no" role="img" aria-label="No"></span></td><td><span class="mark is-yes" role="img" aria-label="Yes"></span></td></tr>
+          <tr><th scope="row">Screen diagonal</th><td><span class="mark is-no" role="img" aria-label="No"></span></td><td>50.8&nbsp;mm (2.0&nbsp;inch)</td></tr>
+          <tr><th scope="row">Visible area</th><td><span class="mark is-no" role="img" aria-label="No"></span></td><td>About 41 x 30&nbsp;mm</td></tr>
+          <tr><th scope="row">Resolution</th><td><span class="mark is-no" role="img" aria-label="No"></span></td><td>320 x 240&nbsp;pixels</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="spec-group"><th colspan="3" scope="colgroup">Sound and light</th></tr>
+          <tr><th scope="row">Microphones</th><td>2</td><td>2</td></tr>
+          <tr><th scope="row">Speaker</th><td>2 to 3&nbsp;W</td><td>2 to 3&nbsp;W</td></tr>
+          <tr><th scope="row">Status light</th><td><span class="mark is-yes" role="img" aria-label="Yes"></span></td><td><span class="mark is-yes" role="img" aria-label="Yes"></span></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="spec-group"><th colspan="3" scope="colgroup">Power</th></tr>
+          <tr><th scope="row">Power</th><td><span class="keep">USB-C</span> cable</td><td>Rechargeable battery, charged over <span class="keep">USB-C</span></td></tr>
+          <tr><th scope="row">Input</th><td>5&nbsp;V over <span class="keep">USB-C</span></td><td>5&nbsp;V over <span class="keep">USB-C</span></td></tr>
+          <tr><th scope="row">Battery</th><td><span class="mark is-no" role="img" aria-label="No"></span></td><td>3.7&nbsp;V, 1500&nbsp;mAh (5.55&nbsp;Wh)</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="spec-group"><th colspan="3" scope="colgroup">Connection</th></tr>
+          <tr><th scope="row">Wi-Fi, needed to take orders</th><td>2.4&nbsp;GHz, 802.11 b/g/n</td><td>2.4&nbsp;GHz, 802.11 b/g/n</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <footer class="foot" id="contact">
@@ -176,13 +223,14 @@
     <p class="lead">Start with whatever gives you the most trouble. We listen first, then come and see.</p>
     <div class="contact">
       <!-- add href="mailto:..." and href="https://wa.me/..." once the address and number are known -->
-      <a class="btn btn-ink"><img class="btn-icon" src="icons/large/buttons-email-us-144.png" alt="" width="24" height="24">Email Us</a>
-      <a class="btn btn-orange"><img class="btn-icon" src="icons/large/buttons-whatsapp-us-144.png" alt="" width="24" height="24">WhatsApp Us</a>
+      <a class="btn btn-ink"><img class="btn-icon" src="icons/buttons-email-us@3x.png" alt="" width="24" height="24">Email Us</a>
+      <a class="btn btn-orange"><img class="btn-icon" src="icons/buttons-whatsapp-us@3x.png" alt="" width="24" height="24">WhatsApp Us</a>
     </div>
   </div>
   <div class="foot-art">
-    <canvas class="foot-scene" data-scene="system" id="foot-scene" aria-hidden="true"></canvas>
-    <noscript><img class="foot-scene" src="img/blocks-system.svg" alt=""></noscript>
+    <div class="puzzle puzzle--row" data-puzzle="characters-row">
+      <img src="assets/puzzle/characters-row.webp" alt="Tito, Tama and Tari, three smiling puzzle pieces joined side by side">
+    </div>
   </div>
   <div class="foot-base">
     <div class="foot-panel">

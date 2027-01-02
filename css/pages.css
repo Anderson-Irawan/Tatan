@@ -9,7 +9,7 @@ noscript .hero-scene { inset: auto 4% 14% auto; width: 46%; height: auto; }
 /* home: the puzzle on a stage, the tagline on a band below it */
 .hero-home { flex-direction: column; padding-top: clamp(56px, 8svh, 96px); min-height: 100svh; }
 .hero-stage { position: relative; flex: 1 0 auto; height: clamp(380px, 62svh, 680px); }
-.hero-home .hero-scene { --at-x: .5; --at-y: .575; --fit-w: .66; --fit-h: .8; }
+.hero-home .hero-scene { --at-x: .5; --at-y: .52; --fit-w: .84; --fit-h: .92; }
 .hero-band { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); padding: 0 var(--side) 64px; }
 .hero-band h1 { max-width: 14em; font-size: var(--tier-2); line-height: 1.1; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
@@ -52,7 +52,6 @@ noscript .hero-scene { inset: auto 4% 14% auto; width: 46%; height: auto; }
 /* home: one liquid pattern, fixed behind the whole page, so no section cuts it off */
 .page-wave { position: fixed; z-index: -1; }
 .page-home .process { background: transparent; }
-.page-home .foot-scene { --grid: ; }
 .process { background: var(--paper); color: var(--ink); padding: var(--s5) var(--side) 0; }
 .process::after { display: none; }
 .reel { overflow: hidden; border-radius: var(--r3); position: relative; aspect-ratio: 16 / 9; background: var(--grey); }
@@ -187,10 +186,10 @@ html:not(.js) .care button { display: none; }
 @media (max-width: 860px) { .hero .hero-scene, .care canvas { --grid-reach: .58; } }     /* here the scene is a box of its own, so the grid ends before its edge */
 
 /* ---------- one width for the whole site: everything lines up with the top bar ----------
-   Section colours still run edge to edge. 40px and 1360px are .top and .top-bar in base.css.
+   Section colours still run edge to edge. --side is also the top bar's inset in base.css.
    Below 861px the pages keep their own narrow margins. */
 @media (min-width: 861px) {
-  :root { --gutter: max(var(--s4), calc((100% - 1360px) / 2)); }
+  :root { --gutter: var(--side); }
 
   .hero .hero-text, .hero-band, .process, .price, .mission, .shop, .makers, .foot-cta, .foot-base,
   .work h2, .habits h2 { padding-inline: var(--gutter); }
@@ -209,7 +208,9 @@ html:not(.js) .care button { display: none; }
 
 /* home: the description and its buttons sit against the right edge; on narrow screens they stay left */
 @media (min-width: 861px) {
-  .hero-side { justify-items: end; text-align: right; margin-left: auto; }
+  .hero-side { justify-items: end; text-align: right; margin-left: auto; max-width: none; }
+  .hero-side p { max-width: 25em; }
+  .hero-side .hero-actions { justify-content: flex-end; }
 }
 
 /* ---------- one page for each product: headline, the thing itself, what it does, where it helps ---------- */
@@ -239,9 +240,10 @@ html:not(.js) .care button { display: none; }
 .say b { display: block; font-size: var(--tier-4); font-weight: 500; }
 .say-bot { background: var(--orange); }
 .say-guest { background: var(--blue-soft); justify-self: end; transform-origin: 100% 100%; }
+.say-order span { display: block; font-size: var(--tier-4); }
 .say-order { background: var(--ink); color: var(--paper); margin-top: var(--s2); }
 .js .talk:not(.is-done) .say:not(.is-in) { opacity: 0; transform: translateY(26px) scale(.94); }
-.talk-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-top: var(--s4); font-size: var(--tier-4); }
+.talk-foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--s2); margin-top: var(--s4); font-size: var(--tier-4); }
 html:not(.js) .talk-foot button { display: none; }
 .bot-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
 .bot-mouth { transform-box: fill-box; transform-origin: center; }
@@ -320,6 +322,35 @@ html:not(.js) .talk-foot button { display: none; }
 .empty { color: var(--muted); }
 .tagline { display: inline-block; margin-top: var(--s2); padding: 4px var(--s2); border-radius: var(--btn); background: var(--orange); color: var(--ink); }
 .story.is-live.on-1 .st-kitchen, .story.is-live.on-2 .st-kitchen, .story.is-live.on-3 .st-kitchen, .story.is-live.on-3 .st-table, .story.is-live.on-4 .st-table { opacity: .55; }
+
+/* Waiter Bot: the two versions, their prices and the feature breakdown */
+.versions { padding: var(--s6) var(--side) 0; }
+.versions > h2, .versions > .lead { text-align: center; }
+.versions > .lead { margin: var(--s2) auto 0; max-width: 32em; }
+.plans, .spec { max-width: 1040px; margin: var(--s5) auto 0; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: var(--join); }
+.plans li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s4); border-radius: var(--r2); background: var(--orange-soft); }
+.spec table { width: 100%; margin-top: var(--s3); border-collapse: separate; border-spacing: 0 4px; table-layout: fixed; text-align: left; }
+.spec th, .spec td { padding: var(--s2); vertical-align: top; text-align: left; font-weight: 400; overflow-wrap: break-word; }
+.spec .keep { white-space: nowrap; }
+/* tick and cross, drawn so they look the same on every device */
+.mark { display: inline-block; position: relative; width: 20px; height: 20px; vertical-align: middle; }
+.mark::before, .mark.is-no::after { content: ""; position: absolute; }
+.mark.is-yes::before { left: 6px; top: 2px; width: 8px; height: 14px; border: solid #1E8E4E; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.mark.is-no::before, .mark.is-no::after { left: 2px; top: 9px; width: 16px; height: 2px; border-radius: 1px; background: var(--red); transform: rotate(45deg); }
+.mark.is-no::after { transform: rotate(-45deg); }
+.spec thead th { background: var(--ink); color: var(--paper); font-weight: 500; }
+.spec tbody th, .spec td { background: var(--grey); }
+.spec tr > :first-child { border-radius: var(--btn) 0 0 var(--btn); }
+.spec tr > :last-child { border-radius: 0 var(--btn) var(--btn) 0; }
+.spec tbody th { font-weight: 500; }
+.spec .spec-group th { padding-top: var(--s4); background: transparent; font-size: var(--tier-3); }
+@media (max-width: 860px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .plans li { padding: var(--s3); }
+  .spec th, .spec td { padding: var(--s2) var(--s1); font-size: .8125rem; }
+  .spec .spec-group th { font-size: var(--tier-3); }
+}
 
 /* price tags: one source feeding three places */
 .fan { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 640px; margin-inline: auto; }
