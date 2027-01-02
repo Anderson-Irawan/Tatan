@@ -2,7 +2,7 @@
    House rules for this site: no small labels above headings, no hairlines, no shadows.
    Things are kept apart with colour, space and interlocking squares. */
 
-/* Plantin MT Pro is licensed, so it is read from the visitor's computer and never shipped here.
+/* Plantin MT Pro is licensed, so it is read from the visitor's computer and never shipped here. Only the footer line uses it.
    To show it to everyone, add a web licence (for example an Adobe Fonts kit) and put its name first. */
 @font-face { font-family: "Plantin T"; font-weight: 600; src: local("Plantin MT Pro Semibold"), local("PlantinMTPro-Semibold"), local("PlantinMTPro-SemiBold"); }
 @font-face { font-family: "Poppins T"; font-weight: 400; font-display: swap; src: url(../fonts/poppins-latin-400-normal.woff) format("woff"); }
@@ -23,7 +23,7 @@
   --tier-2: clamp(2rem, 3.4vw, 3rem);           /* title: opens a section */
   --tier-3: clamp(1.25rem, 1.8vw, 1.625rem);    /* heading: card titles and lead text */
   --tier-4: 0.9375rem;                          /* body, buttons, menu, links, notes: one size */
-  --title: "Plantin T", "Plantin MT Pro", Georgia, "Noto Serif", serif;
+  --title: var(--text);
   --text: "Poppins T", Poppins, system-ui, sans-serif;
 
   /* space: seven steps */
@@ -175,7 +175,7 @@ html.from-tile::before { content: ""; position: fixed; inset: 0; z-index: 50; ba
 .foot { background: var(--paper); }
 .foot-cta { display: grid; justify-items: center; gap: var(--s3); padding: var(--s6) var(--side) 0; text-align: center; }
 .foot-cta .lead { max-width: 30em; }
-.foot-word { font-family: var(--title); font-weight: 500; font-size: var(--tier-1); line-height: .95; letter-spacing: -0.035em; }
+.foot-word { font-family: "Plantin T", "Plantin MT Pro", Georgia, "Noto Serif", serif; font-weight: 500; font-size: var(--tier-1); line-height: .95; letter-spacing: -0.035em; }
 .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
 .foot-art { position: relative; height: clamp(280px, 34vw, 480px); }
 .foot-art .puzzle { width: min(92%, 820px); height: 100%; aspect-ratio: auto; }

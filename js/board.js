@@ -69,7 +69,7 @@
           const line = (a, o) => steps.push(at(a, o)), bend = (a, o, a2, o2) => steps.push([...at(a, o), ...at(a2, o2)]);
           line(r0, 0);
           list.sort((p, q) => p[0] - q[0]).forEach(([mid, way]) => {
-            const n = half + (way < 0 ? gap : 0), o = way * deep, c = deep * 0.6, f = deep * 0.4;
+            const n = half + (way < 0 ? gap : 0), o = way * deep, c = deep * 0.49, f = deep * 0.5;     /* rounder than the 3D edge in js/mosaic.js, or it folds into a spike */
             line(mid - n - f, 0); bend(mid - n, 0, mid - n, way * f);
             line(mid - n, o - way * c); bend(mid - n, o, mid - n + c, o);
             line(mid + n - c, o); bend(mid + n, o, mid + n, o - way * c);
@@ -117,6 +117,20 @@
   const flat = () => { if (!board.classList.contains("is-3d") || board.querySelector(".mosaic")) return; board.classList.remove("is-3d"); flatIn(); };
   window.TatanBoard = { board, shapes, wait, born: performance.now(), flat, still };
   if (can3d) { board.classList.add("is-3d"); setTimeout(flat, 5000); } else flatIn();
+
+  /* ---------- the showreel: its piece opens it over the page ---------- */
+  const show = document.querySelector(".showreel");
+  if (show) {
+    const reel = show.querySelector("video"), note = show.querySelector(".todo");
+    const missing = () => { reel.hidden = true; note.hidden = false; };
+    board.querySelector(".tile-title").addEventListener("click", () => {
+      show.showModal();
+      if (!reel.hidden) reel.play().catch((error) => { if (error.name === "NotSupportedError") missing(); });
+    });
+    reel.addEventListener("error", missing);
+    show.addEventListener("click", (e) => { if (e.target === show) show.close(); });    /* a click beside it */
+    show.addEventListener("close", () => reel.pause());
+  }
 
   /* ---------- a click: the piece grows until it fills the screen, and the page opens in its colour ---------- */
   board.addEventListener("click", (e) => {

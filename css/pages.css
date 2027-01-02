@@ -51,15 +51,8 @@ noscript .hero-scene { inset: auto 4% 14% auto; width: 46%; height: auto; }
 /* ---------- home: how we think ---------- */
 /* home: one liquid pattern, fixed behind the whole page, so no section cuts it off */
 .page-wave { position: fixed; z-index: -1; }
-.page-home .process { background: transparent; }
 .process { background: var(--paper); color: var(--ink); padding: var(--s5) var(--side) 0; }
 .process::after { display: none; }
-.reel { overflow: hidden; border-radius: var(--r3); position: relative; aspect-ratio: 16 / 9; background: var(--grey); }
-.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-.reel .todo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
-.reel.has-video video { opacity: 1; }
-.reel.has-video .todo { display: none; }
-html:not(.js) .reel video { opacity: 1; }
 
 /* ---------- lab: the projects, one large slide after another ---------- */
 .deck { --inset: clamp(14px, 3vw, 44px); background: var(--ink); padding: var(--s5) 0 var(--s6); }
@@ -370,8 +363,6 @@ html:not(.js) .talk-foot button { display: none; }
 .h-have p, .h-one p { display: none; }
 .habit-pic p { justify-self: end; padding: var(--s1) var(--s3); border-radius: var(--btn); background: var(--ink); color: var(--paper); }
 
-/* home: the showreel sits on the grid */
-.reel:not(.has-video) { background: url(../img/iso-grid.svg) var(--orange); }
 
 @media (prefers-reduced-motion: no-preference) {
   .h-one .system b { animation: place 3.6s var(--spring) infinite both; }

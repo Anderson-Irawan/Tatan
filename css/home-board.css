@@ -2,8 +2,8 @@
    Move a piece here and everything follows: js/board.js cuts a knob and a socket wherever two pieces
    meet, and js/mosaic.js builds the same shapes in 3D. What you see below is the flat version,
    which stays when a browser can't draw 3D. */
-.board { --gap: 2px; --bar: 72px; position: relative; display: grid; gap: var(--gap); height: 100svh; min-height: 620px; padding: calc(var(--bar) + 12px) 12px 12px;   /* --bar: the menu on top */
-  grid-template-columns: minmax(0, 38fr) minmax(0, 24fr) minmax(0, 7fr) minmax(0, 31fr); grid-template-rows: minmax(0, 32fr) minmax(0, 36fr) minmax(0, 32fr); overflow: clip; background: var(--paper); }
+.board { --gap: 2px; --bar: 72px; --icon: clamp(72px, 15svh, 190px); position: relative; display: grid; gap: var(--gap); height: 100svh; min-height: 620px; padding: calc(var(--bar) + 12px) 12px 12px;   /* --bar: the menu on top */
+  grid-template-columns: minmax(0, 38fr) minmax(0, 24fr) minmax(0, 7fr) minmax(0, 31fr); grid-template-rows: minmax(0, 32fr) minmax(0, 36fr) minmax(0, 32fr); overflow-x: clip; }   /* no fill: the liquid halftone shows between the pieces */
 /* --fill is the face, --side the walls: the colours of Tito, Tama and Tari. --up is how far a piece stands
    forward, from 0 to 1. Keep it falling from left to right and from top to bottom, so the walls show. */
 .tile-title   { grid-area: 1 / 1 / 2 / 3; --fill: var(--blue-soft); --side: #A9B4F2; --on: var(--ink); --up: 1; }
@@ -17,32 +17,60 @@
 .tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fill); border-radius: var(--r2); }
 .board.is-cut .tile::before { inset: calc(var(--knob) * -1); border-radius: 0; clip-path: var(--cut); }
 .tile b { font: 500 clamp(2rem, 3.6vw, 3.75rem)/1 var(--title); letter-spacing: -0.03em; }
-.tile h1 { font-size: clamp(2.5rem, 5.7vw, 6.25rem); line-height: .96; letter-spacing: -0.035em; }
-.tile > img { align-self: flex-end; width: auto; height: auto; min-height: 0; max-width: 60%; max-height: 62%; object-fit: contain; transition: transform var(--calm) var(--spring); }
+/* every picture is the same size, in the middle of its piece */
+.tile > img { position: absolute; inset: 0; margin: auto; width: var(--icon); height: var(--icon); object-fit: contain; transition: transform var(--calm) var(--spring); }
 .tile-logo { align-items: center; justify-content: center; padding: 0; }
-.tile-logo > img { align-self: center; max-width: none; max-height: none; height: 54%; }
+.tile > b + img { top: calc(clamp(18px, 1.9vw, 30px) + clamp(2rem, 3.6vw, 3.75rem)); }   /* centred in the room under the name */
+.tile-logo > img { position: static; margin: 0; width: auto; height: 54%; }
+
+/* the showreel piece: a play button like the other pictures, which opens the video over the page */
+.tile-title { cursor: pointer; }
+.tile > .play { position: absolute; inset: 0; margin: auto; width: var(--icon); height: var(--icon); padding: 0; border: 0; border-radius: var(--r2); background: none; cursor: pointer; }
+.play img { display: block; width: 100%; height: 100%; transition: transform var(--calm) var(--spring); }
+.showreel { margin: auto; width: min(1100px, 92vw); max-width: none; max-height: none; padding: 0; border: 0; border-radius: var(--r3); background: var(--ink); color: var(--paper); overflow: hidden; }
+.showreel::backdrop { background: rgb(20 20 20 / .65); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+/* it rises into place while the page behind blurs, and leaves the same way */
+.showreel, .showreel::backdrop { transition: opacity .3s ease, translate .45s cubic-bezier(.2, 1, .3, 1), scale .45s cubic-bezier(.2, 1, .3, 1), background-color .35s ease, -webkit-backdrop-filter .35s ease, backdrop-filter .35s ease, overlay .35s allow-discrete, display .35s allow-discrete; }
+.showreel:not([open]) { opacity: 0; translate: 0 24px; scale: .94; }
+.showreel:not([open])::backdrop { background-color: rgb(20 20 20 / 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+@starting-style {
+  .showreel[open] { opacity: 0; translate: 0 24px; scale: .94; }
+  .showreel[open]::backdrop { background-color: rgb(20 20 20 / 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) { .showreel, .showreel::backdrop { transition: none; } }
+.showreel video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 82svh; object-fit: contain; }
+.showreel video[hidden] { display: none; }
+.showreel .todo { display: grid; place-content: center; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; max-height: 82svh; margin: 0; padding: var(--s3); border-radius: 0; background: var(--bar); text-align: center; }
+.showreel .todo[hidden] { display: none; }
+.showreel-close { position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); font: 400 26px/1 var(--text); cursor: pointer; }
 
 /* flat version: a piece comes loose when you point at it */
 @media (hover: hover) {
   .board:not(.is-3d) a.tile:hover { z-index: 3; transform: translateY(-8px) rotate(-1.2deg) scale(1.015); }
   .board:not(.is-3d) a.tile:hover > img { transform: translateY(-8px) scale(1.06); }
+  .board:not(.is-3d) .play:hover img { transform: scale(1.08); }
 }
 .board:not(.is-3d) a.tile:active { transform: scale(.98); }
 a.tile:focus-visible { outline: 4px solid var(--ink); outline-offset: -2px; border-radius: var(--r2); z-index: 4; }
 
 /* 3D version: the canvas draws the pieces, the links stay on top to be clicked, tabbed to and read out */
+.board.is-apart .tile { pointer-events: none; }
 .mosaic { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
-.board.is-3d .tile::before, .board.is-3d .tile > * { opacity: 0; }
+.board.is-3d .tile::before, .board.is-3d .tile > *, .board.is-3d .play img { opacity: 0; }   /* the canvas draws these */
+.board.is-3d .tile > .play { opacity: 1; }   /* see-through itself, but its focus ring shows */
 .board.is-3d .tile { transition: none; transform-origin: 0 0; }   /* js/mosaic.js leans each link over its piece */
+
+/* the page heading, for screen readers and search engines only */
+.home-board .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.home-board .foot { background: transparent; }
 
 /* the piece that was clicked, on its way to filling the screen */
 .grow { position: fixed; z-index: 40; }
 
-.home-board .process { padding-top: var(--gap, 12px); scroll-margin-top: 88px; }
-
 /* phones: the same pieces, turned to stand around the logo */
 @media (max-width: 860px), (max-aspect-ratio: 1 / 1) {
-  .board { --gap: 1px; --bar: 64px; min-height: 620px; padding: calc(var(--bar) + 8px) 8px 8px; grid-template-columns: minmax(0, 36fr) minmax(0, 28fr) minmax(0, 36fr); grid-template-rows: minmax(0, 18fr) minmax(0, 25fr) minmax(0, 22fr) minmax(0, 35fr); }
+  .board { --gap: 1px; --bar: 64px; --icon: min(22vw, 13svh, 190px); min-height: 620px; padding: calc(var(--bar) + 8px) 8px 8px; grid-template-columns: minmax(0, 36fr) minmax(0, 28fr) minmax(0, 36fr); grid-template-rows: minmax(0, 18fr) minmax(0, 25fr) minmax(0, 22fr) minmax(0, 35fr); }
   .tile-title   { grid-area: 1 / 1 / 2 / 4; }
   .tile-bot     { grid-area: 2 / 1 / 3 / 3; --up: .7; }
   .tile-hub     { grid-area: 2 / 3 / 4 / 4; --up: .15; }
@@ -50,7 +78,6 @@ a.tile:focus-visible { outline: 4px solid var(--ink); outline-offset: -2px; bord
   .tile-company { grid-area: 3 / 1 / 5 / 2; --up: .55; }
   .tile-wirely  { grid-area: 4 / 2 / 5 / 4; --up: 0; }
   .tile { padding: clamp(14px, 4vw, 30px); }
-  .tile h1 { font-size: clamp(1.9rem, 8.8vw, 4.5rem); }
   .tile b { font-size: clamp(1.0625rem, 4.7vw, 3rem); }
-  .tile-hub > img, .tile-company > img { max-width: 92%; }
+  .tile > b + img { top: calc(clamp(14px, 4vw, 30px) + clamp(1.0625rem, 4.7vw, 3rem)); }
 }

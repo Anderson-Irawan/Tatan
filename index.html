@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Tatan | Simple Systems for Puzzling Problems</title>
+<title>Tatan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Tatan brings technology to businesses that still run on older systems, and puts it in simple order.">
 <!-- Draft: remove the noindex line when the site goes live -->
@@ -82,25 +82,30 @@
   </div>
 </header>
 
+<!-- the liquid halftone, behind the whole page (js/wave.js) -->
+<canvas class="wave page-wave" aria-hidden="true"></canvas>
+
 <main id="main">
   <!-- Every page is a piece, locked around the logo. The layout is the grid in css/home-board.css;
        js/board.js cuts the jigsaw edges from it and js/mosaic.js turns the pieces into 3D. -->
+  <h1 class="vh">Tatan</h1>
   <section class="board" aria-label="Start here">
     <div class="tile tile-logo"><img src="img/logo-mono-mark.svg" alt="Tatan" width="120" height="120"></div>
-    <a class="tile tile-title" href="#reel"><h1>Simple Systems for Puzzling Problems</h1></a>
+    <div class="tile tile-title">
+      <button class="play" type="button" aria-label="Play the showreel" aria-haspopup="dialog"><img src="img/play.svg" alt="" width="288" height="288"></button>
+    </div>
     <a class="tile tile-bot" href="waiter-bot.html"><b>Waiter Bot</b><img src="icons/large/products-hub-waiter-bot.png" alt="" width="288" height="288"></a>
     <a class="tile tile-wirely" href="wirely.html"><b>Wirely</b><img src="icons/large/solutions-wirely.png" alt="" width="288" height="288"></a>
     <a class="tile tile-hub" href="hub.html"><b>Hub</b><img src="icons/large/hub-build-kits.png" alt="" width="288" height="288"></a>
     <a class="tile tile-company" href="about.html"><b>Company</b><img src="icons/large/about-person.png" alt="" width="288" height="288"></a>
   </section>
 
-  <section class="process" id="reel" aria-label="Showreel">
-    <div class="reel">
-      <!-- Showreel: save the video as media/showreel.mp4 -->
-      <video src="media/showreel.mp4" muted loop playsinline controls preload="metadata" aria-label="Tatan showreel"></video>
-      <p class="todo">Showreel to be added</p>
-    </div>
-  </section>
+  <!-- the showreel opens over the page. Save the video as media/showreel.mp4 -->
+  <dialog class="showreel" aria-label="Tatan showreel">
+    <form method="dialog"><button class="showreel-close" aria-label="Close">&times;</button></form>
+    <video src="media/showreel.mp4" controls playsinline preload="none" aria-label="Tatan showreel"></video>
+    <p class="todo" role="status" hidden>Showreel to be added</p>
+  </dialog>
 </main>
 
 <footer class="foot" id="contact">

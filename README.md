@@ -35,6 +35,6 @@ Search for `class="todo"` to find each one.
 
 ## Before it goes live
 
-- Plantin MT Pro shows only on computers that have it installed. Others see Georgia, or the phone's own serif. It needs a web licence (for example an Adobe Fonts kit).
 - Remove the `noindex` line from each page's head.
 - Prices in the Lab and Studio demos are examples, and are marked as examples on the page.
+- Plantin MT Pro is used only for "Think Tatanic Today." It shows on computers that have it installed; others see Georgia or their own serif. It needs a web licence (for example an Adobe Fonts kit).

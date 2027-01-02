@@ -176,18 +176,6 @@
     w.observe(el);
   }
 
-  /* ---------- home: the showreel plays, muted, while it is on screen ---------- */
-  const reel = $(".reel");
-  if (reel) {
-    const video = $("video", reel);
-    const ready = () => reel.classList.add("has-video");
-    video.addEventListener("loadedmetadata", ready);
-    if (video.readyState) ready();
-    if (!still.matches && window.IntersectionObserver) {
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }, { threshold: 0.4 }).observe(video);
-    }
-  }
-
   /* a number turns over like a small block */
   function turn(el, text, wait = 0) {
     if (still.matches || !el.animate) { el.textContent = text; return; }
